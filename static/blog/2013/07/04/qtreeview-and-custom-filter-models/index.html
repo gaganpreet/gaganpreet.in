@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="admin">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>QTreeView and custom filter models - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-07-04">July 04, 2013</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/python">python</a>
+
+        <a href="/blog/categories/tech">tech</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/pyqt">pyqt</a>
+
+        <a href="/blog/tags/pyside">pyside</a>
+
+        <a href="/blog/tags/python">python</a>
+
+        <a href="/blog/tags/qsortfilterproxymodel">qsortfilterproxymodel</a>
+
+        <a href="/blog/tags/qt">qt</a>
+
+        <a href="/blog/tags/qtreeview">qtreeview</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">QTreeView and custom filter models</h1>
+  <section class="body" itemprop="articleBody">
+    <p>I’ve been learning PySide which is an amazingly easy library to get into GUI development. For an application I was developing, I needed a search filter for some hierarchical data represented by <em>QTreeView</em>.  <em>QSortFilterProxyModel</em> is the default choice to add a filter to a <em>QTreeView</em>, but it, by default, applies the filter to all nodes from any root to leaf. If any node has to show up in the search result, all the nodes from a root to that node have to match the search filter, which is mostly useless for hierarchical data. From <a href="https://qt-project.org/doc/qt-4.8/qsortfilterproxymodel.html#filtering">the documentation</a>: “For hierarchical models, the filter is applied recursively to all children. If a parent item doesn’t match the filter, none of its children will be shown.”</p>
+<p>However, it is easy to setup our own class to inherit from <em>QSortFilterProxyModel</em> as shown in this <a href="https://qt-project.org/forums/viewthread/7782/#45740">forum post</a>, and then write our own <em>filterAcceptsRow</em> method which will do three things –</p>
+<ol>
+<li>First, it’ll check if the filter accepts the row itself (which is the default behaviour),</li>
+<li>After that it traverses all the way upto root to check if any of them match, and finally</li>
+<li>Check if any of the children match</li>
+</ol>
+<p>The <em>filterAcceptsRow</em> method will call a method for the three steps and return True if any of those return True</p>
+<pre><code>class LeafFilterProxyModel(QtGui.QSortFilterProxyModel):
+    ''' Class to override the following behaviour:
+            If a parent item doesn't match the filter,
+            none of its children will be shown.
+
+        This Model matches items which are descendants
+        or ascendants of matching items.
+    '''
+
+    def filterAcceptsRow(self, row_num, source_parent):
+        ''' Overriding the parent function '''
+
+        # Check if the current row matches
+        if self.filter_accepts_row_itself(row_num, source_parent):
+            return True
+
+        # Traverse up all the way to root and check if any of them match
+        if self.filter_accepts_any_parent(source_parent):
+            return True
+
+        # Finally, check if any of the children match
+        return self.has_accepted_children(row_num, source_parent)
+
+</code></pre><p>Writing the code for first function – test if a row matches a filter – is easy, because the parent class already implements it:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filter_accepts_row_itself</span>(self, row_num, parent):
+        <span style="color:#66d9ef">return</span> super(LeafFilterProxyModel, self)<span style="color:#f92672">.</span>filterAcceptsRow(row_num, parent)
+</code></pre></div><p>Second function is to check if any of the ancestors (root to current node) match the filter. Traverse all the way to the root, and use method 1 for testing if any item matches the filter:</p>
+<pre><code>def filter_accepts_any_parent(self, parent):
+        ''' Traverse to the root node and check if any of the
+            ancestors match the filter
+        '''
+        while parent.isValid():
+            if self.filter_accepts_row_itself(parent.row(), parent.parent()):
+                return True
+            parent = parent.parent()
+        return False
+</code></pre><p>Lastly, check if any of the children match the filter. The method here is very inefficient (recursive depth first search), any large data will need some sort of caching.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">has_accepted_children</span>(self, row_num, parent):
+        <span style="color:#e6db74">&#39;&#39;&#39; Starting from the current node as root, traverse all
+</span><span style="color:#e6db74">            the descendants and test if any of the children match
+</span><span style="color:#e6db74">        &#39;&#39;&#39;</span>
+        model <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>sourceModel()
+        source_index <span style="color:#f92672">=</span> model<span style="color:#f92672">.</span>index(row_num, <span style="color:#ae81ff">0</span>, parent)
+
+        children_count <span style="color:#f92672">=</span>  model<span style="color:#f92672">.</span>rowCount(source_index)
+        <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> xrange(children_count):
+            <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>filterAcceptsRow(i, source_index):
+                <span style="color:#66d9ef">return</span> True
+        <span style="color:#66d9ef">return</span> False
+</code></pre></div><p>Putting all the pieces together:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> PySide <span style="color:#f92672">import</span> QtGui
+
+<span style="color:#66d9ef">class</span> <span style="color:#a6e22e">LeafFilterProxyModel</span>(QtGui<span style="color:#f92672">.</span>QSortFilterProxyModel):
+    <span style="color:#e6db74">&#39;&#39;&#39; Class to override the following behaviour:
+</span><span style="color:#e6db74">            If a parent item doesn&#39;t match the filter,
+</span><span style="color:#e6db74">            none of its children will be shown.
+</span><span style="color:#e6db74">
+</span><span style="color:#e6db74">        This Model matches items which are descendants
+</span><span style="color:#e6db74">        or ascendants of matching items.
+</span><span style="color:#e6db74">    &#39;&#39;&#39;</span>
+
+    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filterAcceptsRow</span>(self, row_num, source_parent):
+        <span style="color:#e6db74">&#39;&#39;&#39; Overriding the parent function &#39;&#39;&#39;</span>
+
+        <span style="color:#75715e"># Check if the current row matches</span>
+        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>filter_accepts_row_itself(row_num, source_parent):
+            <span style="color:#66d9ef">return</span> True
+
+        <span style="color:#75715e"># Traverse up all the way to root and check if any of them match</span>
+        <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>filter_accepts_any_parent(source_parent):
+            <span style="color:#66d9ef">return</span> True
+
+        <span style="color:#75715e"># Finally, check if any of the children match</span>
+        <span style="color:#66d9ef">return</span> self<span style="color:#f92672">.</span>has_accepted_children(row_num, source_parent)
+
+    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filter_accepts_row_itself</span>(self, row_num, parent):
+        <span style="color:#66d9ef">return</span> super(LeafFilterProxyModel, self)<span style="color:#f92672">.</span>filterAcceptsRow(row_num, parent)
+
+    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">filter_accepts_any_parent</span>(self, parent):
+        <span style="color:#e6db74">&#39;&#39;&#39; Traverse to the root node and check if any of the
+</span><span style="color:#e6db74">            ancestors match the filter
+</span><span style="color:#e6db74">        &#39;&#39;&#39;</span>
+        <span style="color:#66d9ef">while</span> parent<span style="color:#f92672">.</span>isValid():
+            <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>filter_accepts_row_itself(parent<span style="color:#f92672">.</span>row(), parent<span style="color:#f92672">.</span>parent()):
+                <span style="color:#66d9ef">return</span> True
+            parent <span style="color:#f92672">=</span> parent<span style="color:#f92672">.</span>parent()
+        <span style="color:#66d9ef">return</span> False
+
+    <span style="color:#66d9ef">def</span> <span style="color:#a6e22e">has_accepted_children</span>(self, row_num, parent):
+        <span style="color:#e6db74">&#39;&#39;&#39; Starting from the current node as root, traverse all
+</span><span style="color:#e6db74">            the descendants and test if any of the children match
+</span><span style="color:#e6db74">        &#39;&#39;&#39;</span>
+        model <span style="color:#f92672">=</span> self<span style="color:#f92672">.</span>sourceModel()
+        source_index <span style="color:#f92672">=</span> model<span style="color:#f92672">.</span>index(row_num, <span style="color:#ae81ff">0</span>, parent)
+
+        children_count <span style="color:#f92672">=</span>  model<span style="color:#f92672">.</span>rowCount(source_index)
+        <span style="color:#66d9ef">for</span> i <span style="color:#f92672">in</span> xrange(children_count):
+            <span style="color:#66d9ef">if</span> self<span style="color:#f92672">.</span>filterAcceptsRow(i, source_index):
+                <span style="color:#66d9ef">return</span> True
+        <span style="color:#66d9ef">return</span> False
+</code></pre></div>
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

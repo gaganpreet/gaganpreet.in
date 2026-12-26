@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>How To: Using CoreAVC on Linux for fast HD video playback - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-03-30">March 30, 2010</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/howto">HowTo</a>
+
+        <a href="/blog/categories/linux">Linux</a>
+
+        <a href="/blog/categories/tech">tech</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/coreavc">coreavc</a>
+
+        <a href="/blog/tags/h264">h264</a>
+
+        <a href="/blog/tags/howto">HowTo</a>
+
+        <a href="/blog/tags/linux">Linux</a>
+
+        <a href="/blog/tags/opensuse">opensuse</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">How To: Using CoreAVC on Linux for fast HD video playback</h1>
+  <section class="body" itemprop="articleBody">
+    <p>CoreAVC is a fast proprietary codec for decoding H.264/AVC video. It enables low-end systems to play videos without any lag, present in other decoders.</p>
+<p><strong>Step 1: Preparing for installation</strong></p>
+<ol>
+<li>First of all, remove any existing MPlayer installations. On OpenSuSE this can be done by:</li>
+</ol>
+<blockquote>
+<p>zypper rm MPlayer</p>
+</blockquote>
+<ol>
+<li>Next, install the dependencies for MPlayer by</li>
+</ol>
+<pre><code>&gt; zypper si -d MPlayer
+</code></pre>
+<ol start="2">
+<li>Install wine</li>
+</ol>
+<pre><code>&gt; zypper in wine
+</code></pre>
+<p><strong>Step 2: Install dshowserver</strong></p>
+<ol>
+<li>Install CoreAVC. You will need a licensed copy to get beyond this step.</li>
+</ol>
+<pre><code>&gt; wine CoreAVC-Setup.exe
+</code></pre>
+<ol start="2">
+<li>Download the source:</li>
+</ol>
+<pre><code>&gt; svn co http://coreavc-for-linux.googlecode.com/svn/trunk/ coreavc-for-linux
+
+&gt; cd coreavc-for-linux/dshowserver
+</code></pre>
+<ol start="3">
+<li>Compile and install:</li>
+</ol>
+<pre><code>&gt; make &amp;&amp; make install
+
+&gt; sudo cp &amp;#8220;$HOME/.wine/drive_c/Program Files/CoreCodec/CoreAVC Professional Edition/CoreAVCDecoder.ax&amp;#8221; /usr/local/share/dshowserver
+</code></pre>
+<ol start="4">
+<li>Verify whether dshowserver is installed correctly</li>
+</ol>
+<pre><code>&gt; dshowserver -c CoreAVCDecoder.ax
+
+should show something like:
+
+&gt; Starting wine dshowserver.exe.so
+
+&gt; No id specified, assuming test mode
+
+&gt; Using default width for CoreAVCDecoder.ax: 1280
+
+&gt; Using default height for CoreAVCDecoder.ax: 720
+
+&gt; Using default fourcc for CoreAVCDecoder.ax: 0x34363248
+
+&gt; Using default outfmt for CoreAVCDecoder.ax: 0x30323449
+
+&gt; Using default outbit for CoreAVCDecoder.ax: 12
+
+&gt; Using default GUID for CoreAVCDecoder.ax: 09571a4b-f1fe-4c60-9760de6d310c7c31
+
+&gt; Opening device (port is 0)
+
+&gt; len: 992
+
+&gt; ProductVersion: 2.0.0
+
+&gt; fixme:thread:SetThreadIdealProcessor (0x8c): stub
+
+&gt; fixme:thread:SetThreadIdealProcessor (0x90): stub
+
+&gt; Decoder supports the following YUV formats: YUY2 UYVY YV12 I420
+
+&gt; Decoder is capable of YUV output (flags 0x2b)
+
+&gt; Setting fmt
+
+&gt; Starting
+
+&gt; Initialization is complete
+</code></pre>
+<p><strong>Step 3: Install Mplayer</strong></p>
+<ol>
+<li>Download the source:</li>
+</ol>
+<pre><code>&gt; cd ..
+
+&gt; wget http://www.mplayerhq.hu/MPlayer/releases/mplayer-checkout-snapshot.tar.bz2
+
+&gt; tar xvjf mplayer-checkout-snapshot.tar.bz2
+
+&gt; cd mplayer-export-*
+</code></pre>
+<ol start="2">
+<li>Patch the source:</li>
+</ol>
+<pre><code>&gt; patch -p0 &lt; ./mplayer/dshowserver.patch
+</code></pre>
+<ol start="3">
+<li>Compile and install. Grab a cup of coffee while it compiles, it takes a few minutes.</li>
+</ol>
+<pre><code>&gt; ./configure &amp;&amp; make &amp;&amp; sudo make install
+</code></pre>
+<p><strong>Step 4: Final steps</strong></p>
+<p>Copy this <a href="http://gaganpreet.in/uploads/codecs.conf">codecs.conf</a> to your $HOME/.mplayer/ directory.</p>
+<p>Test out playback with</p>
+<blockquote>
+<p>mplayer -vc coreserve</p>
+</blockquote>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

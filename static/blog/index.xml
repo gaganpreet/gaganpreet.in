@@ -1,0 +1,560 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/</link>
+    <description>Recent content on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 21 Aug 2014 14:59:57 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The elusive bug</title>
+      <link>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</link>
+      <pubDate>Thu, 21 Aug 2014 14:59:57 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</guid>
+      <description>(Note: This is something that happened earlier this year. A recent discussion reminded me that I should write about it and here it is)
+Symptoms The bug description wasn’t very helpful. The users couldn’t scroll on their Macs on this one website. Only on a few Macs, not all of them (for one, no one could reproduce this locally). Other operating systems (including iOS) worked fine for them. Other websites scrolled just fine.</description>
+    </item>
+    
+    <item>
+      <title>Stripe CTF 3 write up</title>
+      <link>https://gaganpreet.in/blog/2014/02/05/stripe-ctf-3-write-up/</link>
+      <pubDate>Wed, 05 Feb 2014 13:06:01 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2014/02/05/stripe-ctf-3-write-up/</guid>
+      <description>Stripe CTF 3 finished a few days ago. The latest CTF focussed on distributed systems, instead of security. I have read about distributed systems but getting to develop one was a good learning experience. Unfortunately, it took me a while to solve the last level, and after the capturing the flag I didn’t have time to go back and optimize my code for the other levels. I will walk through my solutions here.</description>
+    </item>
+    
+    <item>
+      <title>How secure are Indian payment gateways?</title>
+      <link>https://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/</link>
+      <pubDate>Tue, 17 Sep 2013 19:03:48 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/</guid>
+      <description>India has a dearth of good payment gateways – most have obsolete difficult-to-use APIs requiring days, if not weeks, to integrate. They require at least a dozen documents (most of them need them sent through post) before they even let you inside their walled garden. Additionally, gateways have complicated plans – depending on your initial spending budget you can get a deal for 3% or otherwise end up paying 5%. Of course, you can also haggle.</description>
+    </item>
+    
+    <item>
+      <title>KWallet Security Analysis</title>
+      <link>https://gaganpreet.in/blog/2013/07/24/kwallet-security-analysis/</link>
+      <pubDate>Wed, 24 Jul 2013 18:08:22 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/07/24/kwallet-security-analysis/</guid>
+      <description>KDE 4.12 comes with a KWallet GnuPG backend, which is more secure. More info here, including how to move existing wallets.
+(Note: Tom Leek has written a more detailed analysis on StackExchange.)
+I started using KWallet a few months ago to stop reusing same passwords on multiple sites. Using KDE Wallet plugin for Firefox, I setup my passwords to be automatically stored in a KWallet file, which was the best solution I found for Firefox on Linux (other than Lastpass, but it stores passwords remotely and is closed source, which I don’t prefer when dealing with passwords).</description>
+    </item>
+    
+    <item>
+      <title>QTreeView and custom filter models</title>
+      <link>https://gaganpreet.in/blog/2013/07/04/qtreeview-and-custom-filter-models/</link>
+      <pubDate>Thu, 04 Jul 2013 12:26:56 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/07/04/qtreeview-and-custom-filter-models/</guid>
+      <description>I’ve been learning PySide which is an amazingly easy library to get into GUI development. For an application I was developing, I needed a search filter for some hierarchical data represented by QTreeView. QSortFilterProxyModel is the default choice to add a filter to a QTreeView, but it, by default, applies the filter to all nodes from any root to leaf. If any node has to show up in the search result, all the nodes from a root to that node have to match the search filter, which is mostly useless for hierarchical data.</description>
+    </item>
+    
+    <item>
+      <title>Streaming to twitch.tv from Linux</title>
+      <link>https://gaganpreet.in/blog/2013/03/03/streaming-to-twitch-tv-from-linux/</link>
+      <pubDate>Sat, 02 Mar 2013 18:47:02 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/03/03/streaming-to-twitch-tv-from-linux/</guid>
+      <description>I was looking to stream to twitch.tv from Linux, but none of the existing solutions were embedding the webcam over the captured desktop. Since twitch.tv works with rtmp, and existing scripts were using ffmpeg, it was easy to modify the script to add the camera as an overlay. Here’s the source for anyone interested:
+#!/bin/bash  API_KEY=&amp;#34;live_...&amp;#34; FPS=&amp;#34;30&amp;#34; INRES=&amp;#34;1920x1200&amp;#34; OUTRES=&amp;#34;640x400&amp;#34; ffmpeg -f x11grab -s &amp;#34;$INRES&amp;#34; -r &amp;#34;$FPS&amp;#34; -i :0.0 \ -f alsa -ac 2 -i default -vcodec libx264 -s &amp;#34;$OUTRES&amp;#34; \ -acodec libmp3lame -ab 128k -ar 44100 -threads 0 \ -vf &amp;#34;movie=/dev/video0:f=video4linux2, scale=120:-1, setpts=PTS-STARTPTS [movie];[in] setpts=PTS-STARTPTS, [movie] overlay=main_w-overlay_w:main_h-overlay_h [out]&amp;#34; \ -f flv &amp;#34;rtmp://live.</description>
+    </item>
+    
+    <item>
+      <title>zsh is really awesome</title>
+      <link>https://gaganpreet.in/blog/2012/01/31/zsh-is-really-awesome/</link>
+      <pubDate>Tue, 31 Jan 2012 16:11:27 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2012/01/31/zsh-is-really-awesome/</guid>
+      <description>A few months ago, I decided to try out zsh as my default shell. It’s very similar to bash, but is much more powerful. My favourite features so far:
+ Shared command line history among all sessions. I usually have at least 4-5 shells open, and the command history being shared among them is awesome. Means I don’t have to hunt in which shell I typed that huge pipe command, it’s just available across all the shells!</description>
+    </item>
+    
+    <item>
+      <title>Permission Denied</title>
+      <link>https://gaganpreet.in/blog/2010/11/05/permission-denied/</link>
+      <pubDate>Fri, 05 Nov 2010 09:58:12 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/11/05/permission-denied/</guid>
+      <description>Update: The problem is solved now, it was because the parent directory had the +i flag set.
+I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.
+geekbox:/media/7/ # rm file.iso
+rm: cannot remove `file.iso’: Permission denied
+No problem, huh? Did everything I could think of:
+geekbox:/media/7/ # rm -f file.iso
+Permissions? **geekbox:/media/7/ # **chmod 777 file.iso
+**geekbox:/media/7/ # **chown root:root file.</description>
+    </item>
+    
+    <item>
+      <title>TV Shows</title>
+      <link>https://gaganpreet.in/blog/2010/09/10/tv-shows/</link>
+      <pubDate>Thu, 09 Sep 2010 13:43:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/09/10/tv-shows/</guid>
+      <description>Inspired by Rohan, I too decided to make a list of the TV shows I have seen/currently seeing. And (hopefully) by the end of next three years, I will have caught up on him. 😉 (The numbers in the bracket are the number of seasons seen).
+Comedy:
+ Friends (10/10) – It’s a good comedy, but the way people watch it over and over again makes me cringe. That 70’s Show (8/8) – I loved it, though it gets a bit boring halfway through.</description>
+    </item>
+    
+    <item>
+      <title>The IT crowd</title>
+      <link>https://gaganpreet.in/blog/2010/04/26/the-it-crowd/</link>
+      <pubDate>Mon, 26 Apr 2010 14:51:19 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/04/26/the-it-crowd/</guid>
+      <description>…. is an awesome sitcom. 18 episodes of pure humor. If you have not seen it yet, go get it and watch it.
+And now, a true incident that happened today (inspired by The IT Crowd, of course).
+I happened to go to the server room today.
+JP: We are, izzin, having some issues, izzin, with the faculty mail server. It’s, izzin, giving input/output errors, izzin with the disk, izzin.</description>
+    </item>
+    
+    <item>
+      <title>How To: Using CoreAVC on Linux for fast HD video playback</title>
+      <link>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</link>
+      <pubDate>Tue, 30 Mar 2010 16:05:26 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</guid>
+      <description>CoreAVC is a fast proprietary codec for decoding H.264/AVC video. It enables low-end systems to play videos without any lag, present in other decoders.
+Step 1: Preparing for installation
+ First of all, remove any existing MPlayer installations. On OpenSuSE this can be done by:   zypper rm MPlayer
+  Next, install the dependencies for MPlayer by  &amp;gt; zypper si -d MPlayer  Install wine  &amp;gt; zypper in wine  Step 2: Install dshowserver</description>
+    </item>
+    
+    <item>
+      <title>How to study at IIIT @ Rs. 100</title>
+      <link>https://gaganpreet.in/blog/2010/03/27/how-to-study-at-iiit-rs-100/</link>
+      <pubDate>Sat, 27 Mar 2010 12:42:28 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/03/27/how-to-study-at-iiit-rs-100/</guid>
+      <description>Last year’s recession and this years budget have left a big hole’s in people’s pockets. So, here I (thanks to Sanrag) bring to you a once in a lifetime opportunity to study at IIIT-H for Rs. 100. (Of course, if you are a heartless monster, you can pay Re. 1 and still get away).
+Ingredients:
+You must be an “abroad” student (or get a Camouflage passport) and Fire{fox,bug}
+Recipe:
+ Fill up the main form.</description>
+    </item>
+    
+    <item>
+      <title>My reply to Prof. Sangal’s post</title>
+      <link>https://gaganpreet.in/blog/2010/01/17/my-reply-to-prof-sangals-post/</link>
+      <pubDate>Sat, 16 Jan 2010 23:53:09 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/01/17/my-reply-to-prof-sangals-post/</guid>
+      <description>If you have not already read the post, The Al-Qaeda of Jeevan Vidya, by Rishabh and Prof. Sangal’s reply to that post, Prof. Sangal’s reply to “The Al-Qaeda of Jeevan Vidya”, then I suggest you read them first because my post is a direct response to Prof. Sangal’s reply.
+  You’ve mentioned four conditions that were laid before you chose human values. I don’t remember the content of Jeevan Vidya shivirs, and though I’m sure you can prove that it satisfies the conditions, but that is no means to measure the success.</description>
+    </item>
+    
+    <item>
+      <title>Kulbir needs an intervention</title>
+      <link>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</link>
+      <pubDate>Fri, 20 Nov 2009 08:51:38 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</guid>
+      <description>Do you know that his videocache plugin caches only one version of the youtube video? That means if someone has seen a low quality version and they want to see the higher quality version – they can’t.
+We (I, Rishabh and Sanrag) went to his lab to force him to fix that.
+Now the list of WTF’s
+  He sits in CIE (Center for Internet Explorer).
+  His working notebook:</description>
+    </item>
+    
+    <item>
+      <title>How to piss off a MS fanboy</title>
+      <link>https://gaganpreet.in/blog/2009/09/12/how-to-piss-off-a-ms-fanboy/</link>
+      <pubDate>Sat, 12 Sep 2009 17:23:34 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/09/12/how-to-piss-off-a-ms-fanboy/</guid>
+      <description>Situation: Me and the MS fanboy were chatting about some random stuff and as usual were not in agreement.
+MS Fanboy: Sucker !
+me: Sure
+Whatever gives you pleasure
+MS Fanboy: Right now…closing this chat window
+me: Be my guest
+MS Fanboy: wtf !… u opened it again… biatch
+me: Why don’t you try the “block” feature instead
+MS Fanboy: Why don’t u just stop pinging me instead of suggesting alternatives</description>
+    </item>
+    
+    <item>
+      <title>Homeopathy</title>
+      <link>https://gaganpreet.in/blog/2009/08/15/homeopathy/</link>
+      <pubDate>Fri, 14 Aug 2009 19:19:06 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/15/homeopathy/</guid>
+      <description>This post might be offending to homeopathy aficionados. I don’t care.
+Got this mail in the evening:
+ Dear All,
+  The Campus Life council has arranged for the availability of the Homeopathic Medicine which helps to develop immunity against all kinds of Flu including the Swine Flu. For this purpose, we have appointed representatives in the Hostels who will be distributing the medicine.
+ Does homeopathy work? Various articles I found over the net claim it doesn’t.</description>
+    </item>
+    
+    <item>
+      <title>Robot form submission – Part 2</title>
+      <link>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</link>
+      <pubDate>Tue, 11 Aug 2009 22:18:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</guid>
+      <description>Ankit wrote a nice post about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀
+Ingredients: Firefox, bash, curl, a bit of common-sense
+  First of all, install two Firefox extensions – Web Developer and Firebug.</description>
+    </item>
+    
+    <item>
+      <title>[Tag] F.A.Q.</title>
+      <link>https://gaganpreet.in/blog/2009/06/12/tag-f-a-q/</link>
+      <pubDate>Fri, 12 Jun 2009 13:34:46 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/06/12/tag-f-a-q/</guid>
+      <description>Tagged by Karan. Apparently he has nothing better to do than surf the web all day. 😛
+ When you looked at yourself in the mirror today, what was the first thing you thought?  I need to replace this broken one.  How much cash do you have in your wallet right now?  Rs. 700.  What’s a word that rhymes with DOOR?  chor  Who is the 4th person on your missed call list on your cell phone?</description>
+    </item>
+    
+    <item>
+      <title>Authorization required</title>
+      <link>https://gaganpreet.in/blog/2009/03/29/authorization-required/</link>
+      <pubDate>Sun, 29 Mar 2009 05:18:38 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/03/29/authorization-required/</guid>
+      <description>What word comes to your mind when you open a session like this?
+FUCK!
+PS0: Didn’t know the music was also being recorded. But I suppose adds a nice touch. 😀
+PS1: If anyone has an idea how to reset my session, it would be appreciated.</description>
+    </item>
+    
+    <item>
+      <title>Research</title>
+      <link>https://gaganpreet.in/blog/2009/03/24/research/</link>
+      <pubDate>Mon, 23 Mar 2009 21:59:39 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/03/24/research/</guid>
+      <description>A chat transcript with an Anonymous Researcher (who insisted on being so), henceforth referred to as AR.
+1:56 AM
+AR: there ??
+we have a small problem
+me: Yeah
+Hmm?
+AR: there is a series called “The Unit”
+uske seasons 2,3 and 4 hain
+unfortunately season 1 nahin hai
+me: ye problem hai? 😛
+AR: it’s a pretty good series…
+it’s a serious problem…..
+for research students
+you have no idea how hard it is to do research without good series to watch</description>
+    </item>
+    
+    <item>
+      <title>[Tag] PhotoWalk near Mahendra Hills (Anand Buddha Vihar)</title>
+      <link>https://gaganpreet.in/blog/2009/03/18/tag-photowalk-near-mahendra-hills-anand-buddha-vihar/</link>
+      <pubDate>Tue, 17 Mar 2009 19:40:02 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/03/18/tag-photowalk-near-mahendra-hills-anand-buddha-vihar/</guid>
+      <description>This Sunday, we went to Anand Buddha Vihar as part of activities of the Photography Club. If you want to read the description about the trip, you can read that on Kulbir Saini’s blog.
+                            Here are some of the pictures that I and Vidit took during the trip:</description>
+    </item>
+    
+    <item>
+      <title>Top Playlist</title>
+      <link>https://gaganpreet.in/blog/2009/03/13/top-playlist/</link>
+      <pubDate>Fri, 13 Mar 2009 18:27:17 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/03/13/top-playlist/</guid>
+      <description>Tagged by Karan.
+Thanks to last.fm! The top most ten songs scrobbled in my playlist are:
+          1 Vertical Horizon – Everything You Want last.fm   2 Nine Inch Nails – Discipline (free download) last.fm   3 Matchbox Twenty – Unwell last.fm   4 David Gray – Babylon last.fm   5 Nine Inch Nails – Right Where It Belongs last.</description>
+    </item>
+    
+    <item>
+      <title>February post</title>
+      <link>https://gaganpreet.in/blog/2009/02/26/february-post/</link>
+      <pubDate>Thu, 26 Feb 2009 12:17:50 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/02/26/february-post/</guid>
+      <description>I just logged into wordpress yesterday and realised it’s been a month since I blogged. And with February about to get over, I thought it would be good to have at least one post this month, however small as it may be (considering the last few posts I’ve been writing 😀 )
+This happened in Parallel Programming class, Prof. Govindrajulu was calling out names of those who had not submitted the assignment.</description>
+    </item>
+    
+    <item>
+      <title>Wireless drivers</title>
+      <link>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</link>
+      <pubDate>Fri, 30 Jan 2009 20:24:33 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</guid>
+      <description>Q: Why do some people get mad while installing wireless drivers?
+Ans: Because they use Atheros chipsets and have to install madwifi.
+Courtesy: The one who pwns Santa.</description>
+    </item>
+    
+    <item>
+      <title>My Googling Stats</title>
+      <link>https://gaganpreet.in/blog/2009/01/26/my-googling-stats/</link>
+      <pubDate>Sun, 25 Jan 2009 22:34:05 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/26/my-googling-stats/</guid>
+      <description>Tagged by Maruti.
+  Observations:
+  I search more during winters. Weird.
+  Daily search number is almost the same.
+  Average sleeping time 4-12.
+  PS: Cleaned my room the first time since I shifted in August. 😀
+PS2: Song of the day: Düm Tek Tek by Hadise
+PS3: Felicity is coming. (increasing the page rank 😀 )
+PS4: Will miss the Republic Day celebrations.</description>
+    </item>
+    
+    <item>
+      <title>Wiki blues</title>
+      <link>https://gaganpreet.in/blog/2009/01/16/wiki-blues/</link>
+      <pubDate>Thu, 15 Jan 2009 19:00:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/16/wiki-blues/</guid>
+      <description>  </description>
+    </item>
+    
+    <item>
+      <title>The not-so-late post exams post</title>
+      <link>https://gaganpreet.in/blog/2008/12/12/the-not-so-late-post-exams-post/</link>
+      <pubDate>Fri, 12 Dec 2008 18:08:11 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/12/12/the-not-so-late-post-exams-post/</guid>
+      <description>I don’t know what’s gotten into me, but with each passing semester I feel less inclined towards ‘studying’. This time, I didn’t even bother to do any pre-preparation for the exams (yeah, there was a time I used to do that) and just prepared for the exams at the moment.
+And what do you do in an exam in which you’re totally blank? Think of answers like this:
+Compilers:
+If you were purchasing a compiler, what five features would you consider important?</description>
+    </item>
+    
+    <item>
+      <title>A story long (really long) time back</title>
+      <link>https://gaganpreet.in/blog/2008/11/09/a-story-long-really-long-time-back/</link>
+      <pubDate>Sat, 08 Nov 2008 21:24:08 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/11/09/a-story-long-really-long-time-back/</guid>
+      <description>Now this specific guy, let’s call him Mr. X, was a bit high and this other guy, let’s call him Mr. Y, was bothered that X was blasting songs at a loud volume in the owl hours with the ITWS exam due the next day.
+Y goes to X’s room to tell him to keep it down. The conversation (would probably have) went something like this:
+Y: abe yaar volume kam kar le.</description>
+    </item>
+    
+    <item>
+      <title>The One Who Beat Santa Singh</title>
+      <link>https://gaganpreet.in/blog/2008/11/05/the-one-who-beat-santa-singh/</link>
+      <pubDate>Tue, 04 Nov 2008 21:04:16 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/11/05/the-one-who-beat-santa-singh/</guid>
+      <description>During the last few days, me, Ejaz, Saransh and others have been reading like every joke on SantaBanta and there was this one joke that we started asking others as a question just for fun. The joke is:
+Interviewer: Tell me five ferocious animals you can think of?
+Santa Singh: 3 Lions and 2 Tigers.
+So, whoever we asked, came up with the most interesting set of members of the cat family (is cat family so damn scary?</description>
+    </item>
+    
+    <item>
+      <title>The next time</title>
+      <link>https://gaganpreet.in/blog/2008/10/17/the-next-time/</link>
+      <pubDate>Fri, 17 Oct 2008 10:31:12 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/10/17/the-next-time/</guid>
+      <description>… I sleep after a night-out I’m gonna do this.
+No prizes for guessing whose room is this. 😛
+People: Please be considerate that others might be sleeping. Not everyone wakes up, and more so, wants to be woken up, at 9AM.</description>
+    </item>
+    
+    <item>
+      <title>Felicity 09 Promo Video!</title>
+      <link>https://gaganpreet.in/blog/2008/10/12/felicity-09-promo-video/</link>
+      <pubDate>Sat, 11 Oct 2008 23:00:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/10/12/felicity-09-promo-video/</guid>
+      <description>I would write an euology, but Srijan has already done so.
+Here is the video on YouTube
+  For those you who are lucky enough to have a high bandwidth connection, you can watch the HD version on Vimeo. The avi file can be downloaded from there (230MB).
+  For those who are interested, these are the songs used in the video
+Disturbed – Decadance
+Fatboy Slim – Right Here, Right Now</description>
+    </item>
+    
+    <item>
+      <title>five months ago….</title>
+      <link>https://gaganpreet.in/blog/2008/08/25/five-months-ago/</link>
+      <pubDate>Sun, 24 Aug 2008 21:55:08 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/08/25/five-months-ago/</guid>
+      <description>When I last blogged five months ago; I wasn’t hoping for myself that I wouldn’t blog for this long. But then, the holidays started and I felt too lazy to write another post. I have grown really lazy over the holidays. I haven’t even set up my room stuff properly (or even improperly 🙂) ever since I shifted to my new room.
+Anyway, here’s me making a comeback. And this time (I hope) for good.</description>
+    </item>
+    
+    <item>
+      <title>Google on a prank</title>
+      <link>https://gaganpreet.in/blog/2008/04/01/google-on-a-prank/</link>
+      <pubDate>Tue, 01 Apr 2008 07:35:12 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/04/01/google-on-a-prank/</guid>
+      <description>WARNING: Spoilers might be ahead.
+Google always has new tricks up its sleeve for April Fools Day, and this time, it’s a plan to establish a human settlement on Mars. Check it out at: Virgle
+Another prank is gDay, which allows you to search web pages 24 hours before they are created.
+And another one from Google is Custom Time, allows you to send mail in the ‘past’. Man, I wish I had that feature after what happened yesterday 😛 .</description>
+    </item>
+    
+    <item>
+      <title>One more semester gone….</title>
+      <link>https://gaganpreet.in/blog/2008/03/30/one-more-semester-gone/</link>
+      <pubDate>Sun, 30 Mar 2008 18:59:10 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/03/30/one-more-semester-gone/</guid>
+      <description>One more semester gone and only two posts. One post “copy, paste, few comments” and other one a pic post. Long break from blogging.
+But it wasn’t my fault. Ask any IIITian, you would know. The fourth semester of IIIT. That’s right. The semester which is said to be the most demanding for a IIITian. Not that I was studying in the classes or anything like that, but then you gotta blame someone.</description>
+    </item>
+    
+    <item>
+      <title>Felicity ’08</title>
+      <link>https://gaganpreet.in/blog/2008/02/12/felicity-08/</link>
+      <pubDate>Tue, 12 Feb 2008 14:41:34 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/02/12/felicity-08/</guid>
+      <description>Felicity ’08 was a hell lotta fun. Enough has been blogged about it, so I’m not gonna talk about anything how good it was, what we can do next time and yada-yada. Just the pics.
+(You can view the Picasa album at here and here)
+ 
+ 
+Yeah, I took part in a Rangoli competition. Of course, I didn’t do anything but watch. 😀</description>
+    </item>
+    
+    <item>
+      <title>Accidently ate part of my CPU =S</title>
+      <link>https://gaganpreet.in/blog/2008/02/03/accidently-ate-part-of-my-cpu-s/</link>
+      <pubDate>Sat, 02 Feb 2008 21:44:49 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/02/03/accidently-ate-part-of-my-cpu-s/</guid>
+      <description>Stumbled upon this post, it’s really hilarious.
+This guy (HauntSheep), made this post that started it all ( 😀 ):
+  Hey guys, i was smashing apart my old CPU because i was bored and one of the pieces went into my mouth, i was eatin a hotcross bun at the time and i swallowed it down, it was a piece from inside
+Shouldnt be too harmful aye?
+Was only 1-3 small pieces i ate, about 2-3mm squared</description>
+    </item>
+    
+    <item>
+      <title>Night-out adventures</title>
+      <link>https://gaganpreet.in/blog/2007/10/26/night-out-adventures/</link>
+      <pubDate>Fri, 26 Oct 2007 00:01:55 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/10/26/night-out-adventures/</guid>
+      <description>All right! I’m out of hibernation, finally. 😀 I hadn’t planned to write anything till after exams, but anyway.
+For the last 3-4 days, my room has had a new guest. A mouse. Roving around in the room as if it was its own personal property. Hell, it isn’t mine either, but at least I pay the rent. 😉 Let me tell you firstly, that in general I don’t like mouses.</description>
+    </item>
+    
+    <item>
+      <title>Freshers ’07</title>
+      <link>https://gaganpreet.in/blog/2007/08/05/freshers-07/</link>
+      <pubDate>Sat, 04 Aug 2007 21:43:21 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/08/05/freshers-07/</guid>
+      <description>This is the first cultural event that I attended from start to end ever since I joined IIIT 🙂(I am not much of a cultural guy 🙂) . Had a lot of fun there; but it’s all in the post to describe. Without any more yada-yada lemme begin:
+The event began like any other thing (except classes 😀 ) in IIIT-H would – late by more than an hour (when will we people learn the value of time?</description>
+    </item>
+    
+    <item>
+      <title>Rains are here!</title>
+      <link>https://gaganpreet.in/blog/2007/07/15/rains-are-here/</link>
+      <pubDate>Sun, 15 Jul 2007 10:31:46 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/07/15/rains-are-here/</guid>
+      <description>While I was wondering how in hell could the first floor be seeping
+  Ejaz gets to business of clearing the water that is entering his room from the ‘space’ beneath the door.
+   And Tanmay lends a helping hand.
+  I, as usual, have some fun and post these pics on my blog 🙂.
+Welcome to the new hostel guys!
+PS0: No WLAN in new hostel.</description>
+    </item>
+    
+    <item>
+      <title>My dream laptop ;-)</title>
+      <link>https://gaganpreet.in/blog/2007/06/28/my-dream-laptop/</link>
+      <pubDate>Thu, 28 Jun 2007 11:51:22 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/06/28/my-dream-laptop/</guid>
+      <description>I was getting really bored so I decided to have some fun and went to Alienware and configure my ‘dream system’ 😉 . Just for fun anyway; here’s the configuration.
+I chose the Area-51 m9750 as my base system (with a cost of $2099)
+The graphics card: Well, this had to be the best, didn’t it? I chose Dual 512MB GeForce Go 7950 GTX (Yeah, that makes it 1GB 😉 and even Vista doesn’t support it right now.</description>
+    </item>
+    
+    <item>
+      <title>Pissed off at IIIT admn</title>
+      <link>https://gaganpreet.in/blog/2007/06/20/pissed-off-at-iiit-admn/</link>
+      <pubDate>Wed, 20 Jun 2007 08:54:26 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/06/20/pissed-off-at-iiit-admn/</guid>
+      <description>Ya, ya.. Everyone is pissed off at the IIIT guys and why shouldn’t we be? The living facilities at our institute are probably the worst considering the standard of our institute. The poor state of the canteen, single rooms allotted as double occupancy, the worst computing facilities I’ve seen (Pentium III’s!) are just a few things that I’ve been pissed at for now.
+So now when the new OBH extension was constructed, all of us at least hoped to get decent rooms to live in.</description>
+    </item>
+    
+    <item>
+      <title>I will think of a title later</title>
+      <link>https://gaganpreet.in/blog/2007/06/15/i-will-think-of-a-title-later/</link>
+      <pubDate>Fri, 15 Jun 2007 17:55:34 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/06/15/i-will-think-of-a-title-later/</guid>
+      <description>Know what I want to do above all everything? I want to stop procrastinating. I had planned to do so much over the holidays and have done nearly nothing.
+The book reading assignment: I had never planned to read any stupid book anyway (not especially a Gandhi book since I believe in hinsa 😀 ). Though I did try. I downloaded “The Kite Runner” (after being told that it good and interesting 😀 ) torrent (from Isohunt) and downloaded it.</description>
+    </item>
+    
+    <item>
+      <title>Blah, blah, blah…..</title>
+      <link>https://gaganpreet.in/blog/2007/04/25/blah-blah-blah/</link>
+      <pubDate>Wed, 25 Apr 2007 09:26:24 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/04/25/blah-blah-blah/</guid>
+      <description>Well, I haven’t blogged in quite a while now. Been quite busy in the past few days due to exams and then the project. Actually not much busy with the project but the past few days after the exams have just flown away. Gaming, gaming and more gaming. And I am discovering the disadvantage of not having a graphics card ☹. Lots of games don’t even run, talk about crappy performances ☹.</description>
+    </item>
+    
+    <item>
+      <title>Yin and Yang</title>
+      <link>https://gaganpreet.in/blog/2007/02/26/yin-and-yang/</link>
+      <pubDate>Mon, 26 Feb 2007 04:01:35 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/02/26/yin-and-yang/</guid>
+      <description>This link has a nice Yin Yang plot. I wish I could plot it but Octave can’t plot inequalities ☹(or if it does, I don’t know how to).</description>
+    </item>
+    
+    <item>
+      <title>Freedom…. from exams</title>
+      <link>https://gaganpreet.in/blog/2007/02/15/freedom-from-exams/</link>
+      <pubDate>Thu, 15 Feb 2007 07:38:25 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/02/15/freedom-from-exams/</guid>
+      <description>Boy, do I hate exams. They mess up all your normal routine (sleeping in the class and staying awake the whole night 😀 ). But now they are over it is time to switch back to that routine.
+Lately, I have been trying some way to get my torrents running. But the default server has nearly *all* the ports blocked. After some research, I found a few hidden proxy servers (I am calling them hidden, because I did not know about them and maybe even you don’t know.</description>
+    </item>
+    
+    <item>
+      <title>Another lost year for Linux</title>
+      <link>https://gaganpreet.in/blog/2007/01/27/another-lost-year-for-linux/</link>
+      <pubDate>Sat, 27 Jan 2007 07:47:31 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/01/27/another-lost-year-for-linux/</guid>
+      <description>I found this article in the Orkut community for Linux . Do check it out. “Another lost year for Linux”
+It nicely focusses on the various issues the Linux community still has to address; especially for a user migrating from Windows to Linux. The blogger has described an intersting situation:
+ Lot’s of Linux fans think that they are on a holy quest for spreading freedom and that they have every right they can think of.</description>
+    </item>
+    
+    <item>
+      <title>Trackpoint on openSuSE 10.2</title>
+      <link>https://gaganpreet.in/blog/2007/01/25/trackpoint-on-opensuse-102/</link>
+      <pubDate>Thu, 25 Jan 2007 18:57:46 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/01/25/trackpoint-on-opensuse-102/</guid>
+      <description>Well, today I finally managed to configure the trackpoint on my Linux. I was doing so advanced for a long time, trying to install some extra drivers and re-compiling the kernel (some file configure-trackpoint.tgz), but the solution lay in the xorg.conf file itself. Beauty.
+For those of you who want to configure it on their system too, do try this out. I got this working on openSuSE 10.2, but my guess is that it should work as long as the xorg version is same (or nearly the same).</description>
+    </item>
+    
+    <item>
+      <title>openSuSE 10.2</title>
+      <link>https://gaganpreet.in/blog/2007/01/24/opensuse-102/</link>
+      <pubDate>Wed, 24 Jan 2007 12:11:29 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/01/24/opensuse-102/</guid>
+      <description>Well, it is a great distro I got my hands on a month ago, and as far I have seen it is quite good considering the fact that it was not a full release. It was pity that I had to disable the xgl effects (they looked really cool) because it slogged the processor and even watching a video was a difficult experience (though it might be because of the fact that it is still in experimental stage; maybe things will improve as it becomes stable).</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>openSuSE 10.2 - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2007-01-24">January 24, 2007</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/uncategorized">Uncategorized</a>
+
+    </span>
+
+
+  </div>
+  <h1 class="headline" itemprop="headline">openSuSE 10.2</h1>
+  <section class="body" itemprop="articleBody">
+    <p>Well, it is a great distro I got my hands on a month ago, and as far I have seen it is quite good considering the fact that it was not a full release.  It was pity that I had to disable the xgl effects (they looked really cool) because it slogged the processor and even watching a video was a difficult experience (though it might be because of the fact that it is still in experimental stage; maybe things will improve as it becomes stable).</p>
+<p>Setting up wireless:</p>
+<p>openSuSE 10.2 comes with ipw3945 and ipw-firmware packages. So there is no need to run around finding the drivers. But my Thinkpad has Atheros chipset, so I had to install the madwifi drivers. It was not difficult at all.</p>
+<p>I also set up Dell wireless on one of my friends laptop. Once you install ndiswrapper (it’s in CD 1), just go the directory where the drivers for wireless in MS Windows are extracted and give ndiswrapper -i bcmwl5.inf . Then do ndiswrapper -m and then modprobe ndiswrapper and reboot. lo! The device will be detected and you are ready to go.</p>
+<p>The next thing I needed was the mp3 support. Adding <code>packman.unixheads.com/suse/10.2 as a source to YaST does the trick. For NVidia cards</code> <code>download.nvidia.com/opensuse/10.2/ is the source to be added.</code></p>
+<p>The thing about openSuSE is that everything I need is already included with the CD’s. Acrobat Reader, Flash plugins, lots and lots of games (some good ones too) and even wine (Wine Is Not an Emulator) is included. After all those incentives, I think it is finally a time for me to say goodbye to Windows and in effect also to software piracy…</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

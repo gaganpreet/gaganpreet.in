@@ -1,0 +1,23 @@
+# Renamed posts
+/posts/better-sqlalchemy-and-beyond /posts/better-sqlalchemy-beyond/ 301
+/posts/better-sqlalchemy-and-beyond/ /posts/better-sqlalchemy-beyond/ 301
+/posts/build-shopify-app /posts/lessons-build-shopify-app/ 301
+/posts/build-shopify-app/ /posts/lessons-build-shopify-app/ 301
+/posts/duckduckgo-filter /posts/duckduckgo-wikivoyage/ 301
+/posts/duckduckgo-filter/ /posts/duckduckgo-wikivoyage/ 301
+/posts/i-still-dont-get-microservices /posts/microservices/ 301
+/posts/i-still-dont-get-microservices/ /posts/microservices/ 301
+/posts/onyx-note-air-2-one-month /posts/onyx-note-air-2-review/ 301
+/posts/onyx-note-air-2-one-month/ /posts/onyx-note-air-2-review/ 301
+/posts/tmux-remote-ssh-copy-paste /posts/tmux-ssh-remote-clipboard/ 301
+/posts/tmux-remote-ssh-copy-paste/ /posts/tmux-ssh-remote-clipboard/ 301
+
+# Old blog posts that moved to the main site
+/blog/post/books-of-2020 /posts/books-of-2020/ 301
+/blog/post/books-of-2020/ /posts/books-of-2020/ 301
+/blog/post/2020-12-07-ipython-embed-autoreload /posts/ipython-embed-autoreload/ 301
+/blog/post/2020-12-07-ipython-embed-autoreload/ /posts/ipython-embed-autoreload/ 301
+/blog/2019/:month/:day/:slug /posts/:slug/ 301
+/blog/2019/:month/:day/:slug/ /posts/:slug/ 301
+/blog/2020/:month/:day/:slug /posts/:slug/ 301
+/blog/2020/:month/:day/:slug/ /posts/:slug/ 301

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="generator" content="Hugo 0.79.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>IPython embed and autoreload - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+  
+  
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2020-12-07">December 07, 2020</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/programming">programming</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/productivity">productivity</a>
+
+        <a href="/blog/tags/autoreload">autoreload</a>
+
+        <a href="/blog/tags/ipython">ipython</a>
+
+        <a href="/blog/tags/python">python</a>
+
+        <a href="/blog/tags/programming">programming</a>
+
+        <a href="/blog/tags/embed">embed</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">IPython embed and autoreload</h1>
+  <section class="body" itemprop="articleBody">
+    <p>IPython makes for very productive and effortless sessions working interactively with Python. From the numerous extensions for IPython, <a href="https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html#autoreload">autoreload</a> is one I use often. It&rsquo;s very useful for working with existing code and being able to edit code from my code editor and have changes reflected automatically within the IPython terminal.</p>
+<p>Enabling it is straightfoward:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">%</span>load_ext autoreload
+<span style="color:#f92672">%</span>autoreload <span style="color:#ae81ff">2</span>
+</code></pre></div><h3 id="embedded-shells">Embedded shells</h3>
+<p>Unfortunately, this approach doesn&rsquo;t work reliably when an IPython shell is embedded programatically using code. For example, shell which will initialise a Flask app&rsquo;s factory method before embedding. This is a long standing issue on IPython&rsquo;s Github <a href="https://github.com/ipython/ipython/issues/1144">project tracker</a>.</p>
+<p>After some searching, I found an elegant solution on <a href="https://github.com/search?l=Python&amp;q=ipython+autoreload+embed&amp;type=Code">Github</a></p>
+<h3 id="custom-shellpy">Custom shell.py</h3>
+<p>My shell.py now looks like this:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#f92672">from</span> IPython.terminal <span style="color:#f92672">import</span> embed
+
+<span style="color:#f92672">from</span> app.models <span style="color:#f92672">import</span> <span style="color:#f92672">*</span>
+<span style="color:#f92672">from</span> app.db <span style="color:#f92672">import</span> db
+
+
+<span style="color:#66d9ef">if</span> __name__ <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;__main__&#34;</span>:
+    terminal <span style="color:#f92672">=</span> embed<span style="color:#f92672">.</span>InteractiveShellEmbed()
+    terminal<span style="color:#f92672">.</span>extension_manager<span style="color:#f92672">.</span>load_extension(<span style="color:#e6db74">&#34;autoreload&#34;</span>)
+    terminal<span style="color:#f92672">.</span>run_line_magic(<span style="color:#e6db74">&#34;autoreload&#34;</span>, <span style="color:#e6db74">&#34;2&#34;</span>)
+
+    db <span style="color:#f92672">=</span> get_db()
+
+    terminal<span style="color:#f92672">.</span>mainloop()
+</code></pre></div><h3 id="in-action">In action</h3>
+<p>Small demo of this customised shell in action:</p>
+<p>
+
+<span >
+  <img src="/blog/static/2020/12/ipython.png" alt="In action"  />
+</span>
+</p>
+<h3 id="caveat">Caveat</h3>
+<p>Autoreload will break reloading modules containing SQLAlchemy models because the models are registered in an SQLAlchemy namespace.</p>
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2020 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+

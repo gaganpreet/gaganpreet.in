@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 rm -rf public
 hugo
-rsync -aP public/ vps:/home/gagan/website-vps/gaganpreet-in/public
+cf deploy ./public

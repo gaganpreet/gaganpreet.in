@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.79.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>The story of udemy-dl - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+  
+  
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2020-10-25">October 25, 2020</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/programming">programming</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/udemy-dl">udemy-dl</a>
+
+        <a href="/blog/tags/youtube-dl">youtube-dl</a>
+
+        <a href="/blog/tags/dmca">dmca</a>
+
+        <a href="/blog/tags/github">github</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">The story of udemy-dl</h1>
+  <section class="body" itemprop="articleBody">
+    <p>The recent takedown of the <a href="https://github.com/github/dmca/blob/master/2020/10/2020-10-23-RIAA.md">youtube-dl</a> project resurfaced memories of a similar project, udemy-dl, that I worked on years ago. I also had to abandon the project due to a DMCA notice. In light of what happened to youtube-dl this felt like the right time to write about it.</p>
+<h2 id="beginnings">Beginnings</h2>
+<p>Back in 2013 when I was starting off as a software consultant, I landed a project to build a desktop GUI application. I found a Udemy course for Python GUI development using Qt. After I started the course I ran into an obstacle. My internet was awful. It was slow (4 Mb/s, if I remember correctly) and disconnected frequently making streaming videos a painful experience.</p>
+<p>A look at the network console in the browser made me realise I could throw together a quick scraper for the script.</p>
+<p>And so I did. I wrote a Python script to fetch the course data and video URLs from the undocumented Udemy JSON API, and download the videos locally. Finally I could follow the videos in VLC at my leisure.</p>
+<p>It was only some time later I realised that youtube-dl also supported downloading from Udemy. However, youtube-dl could only download a single video from one page at a time. udemy-dl could download and make a whole course offline, a big improvement.</p>
+<p>I put my work online, with a name inspired by youtube-dl. I hosted the sources on <a href="https://github.com/gaganpreet/udemy-dl">Github</a> and packages on <a href="https://pypi.org/project/udemy-dl/">PyPi</a>. That was it. I never advertised udemy-dl or created a website (except for a readme on Github).</p>
+<h2 id="gaining-momentum">Gaining momentum</h2>
+<p>Turns out I wasn&rsquo;t the only one who wanted to have an offline copy of their lectures. A year or so after the project was first published online, there was a gradual uptick in number of Github stars.</p>
+<p>I also started receiving emails from users of the tool. Many looking for help with a particular issue and some thanking me for the project. I had stopped using the Udemy platform itself by this time since I wasn&rsquo;t following any courses, and was only a maintainer.</p>
+<h2 id="gaining-notoriety">Gaining notoriety</h2>
+<p>I discovered that the tool was being used to provide unauthorized copies of courses. The tool was always meant for personal use, and unfortunately I had no control if users respected that.</p>
+<p>I also learned of a loophole when someone made a feature request to add to the tool. Udemy offered a free 5 minute preview where all course content was accessible. This trial period could be used to download the course without having to pay.</p>
+<p>This feature never made it to the project. Later I came across modified copies of the tool which did this: sign up for a course and quickly download the content within this short window.</p>
+<p>In April 2015 I received a gently worded email from Udemy telling me that the project was being used for piracy and if I&rsquo;d be willing to take down the tool altogether. I didn&rsquo;t want to do that and I ignored the email. In retrospect, I could have replied and elaborated on my standpoint about why I wouldn&rsquo;t do that. I doubt that would have helped at all.</p>
+<p>I didn&rsquo;t expect the project to go away. youtube-dl also existed, a much bigger project could also download Udemy videos. I presumed udemy-dl would always be around as long as youtube-dl.</p>
+<h2 id="takedown">Takedown</h2>
+<p>One fine day later in the summer of 2015, I woke up to a DMCA email from Github informing me of the takedown notice sent by Udemy. For a while afterwards I wanted to respond to the DMCA. The <a href="https://github.com/github/dmca/blob/master/2015/2015-08-12-Udemy.md">DMCA notice</a> centered around the point that the project I created, maintained and released to public domain was a property of Udemy, a completely wrong claim.</p>
+<p>Unfortunately I had no idea where to start off with responding to a DMCA. My knowledge of American law, as an outsider was (and still is) nil. Due to other personal circumstances at the time and the fact that I was solely maintaining the project (and not using it), I gave up on the idea. The ownership of the project was forked/taken over by a former regular contributor (that fork was again taken down a few years later with a similar DMCA notice).</p>
+<h2 id="why-it-matters">Why it matters</h2>
+<p>udemy-dl served a great need for me and many others. Being able to watch videos and learn the way I wanted without having to be online or without opening a browser was the reason it existed and became popular. A platform which purpots to make education accessible, didn&rsquo;t like a piece of code which served the same purpose.</p>
+<p>youtube-dl was the latest victim. Apart from software projects, it&rsquo;s not uncommon to have videos on Youtube taken down by the greedy claws of the music industry. So unfair that there exists a <a href="https://en.wikipedia.org/wiki/YouTube_copyright_issues">Wikipedia</a> page about the issue.</p>
+<p>What has always troubled me is that a law as powerful as DMCA is used to intimidate all too often, with no easy recourse for the receiver. The law has provisions for unauthorized use, but good luck if you are an indie creator going up against a corporation.</p>
+<p>youtube-dl is a huge loss because of the number of websites it supported, with many of the websites having unusable interfaces. I&rsquo;m certain that youtube-dl will live on, but it&rsquo;s on Github where it had a huge community which has now been scattered. And I hope we don&rsquo;t lose this community forever.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2020 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+

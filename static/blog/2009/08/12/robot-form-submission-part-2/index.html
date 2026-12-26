@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>Robot form submission – Part 2 - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2009-08-11">August 11, 2009</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/computers">computers</a>
+
+        <a href="/blog/categories/fun">fun</a>
+
+        <a href="/blog/categories/iiit">IIIT</a>
+
+        <a href="/blog/categories/internet">internet</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/bash">bash</a>
+
+        <a href="/blog/tags/curl">curl</a>
+
+        <a href="/blog/tags/firefox">firefox</a>
+
+        <a href="/blog/tags/hack">hack</a>
+
+        <a href="/blog/tags/isas">isas</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">Robot form submission – Part 2</h1>
+  <section class="body" itemprop="articleBody">
+    <p>Ankit wrote a nice <a href="http://ankitwise.wordpress.com/2009/08/11/course-registration-by-a-robot/">post</a> about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀</p>
+<p>Ingredients: Firefox, bash, curl, a bit of common-sense</p>
+<ol>
+<li>
+<p>First of all, install two Firefox extensions – Web Developer and Firebug.</p>
+</li>
+<li>
+<p>Fill up the form that you’re going to fill up. (don’t get lost in recursion here!)</p>
+</li>
+<li>
+<p>Follow the screenshot below and convert POST to GET.</p>
+</li>
+</ol>
+<p>
+
+<span >
+  <img src="/blog/static/2009/08/post2get.png" alt=""  />
+</span>
+</p>
+<ol start="4">
+<li>Now open up Firebug console (press F12), select the Net tab, and enable it.</li>
+</ol>
+<p>
+
+<span >
+  <img src="/blog/static/2009/08/firebug.png" alt=""  />
+</span>
+</p>
+<ol start="5">
+<li>Now click on Submit:</li>
+</ol>
+<p>Ignore the “Registration is currently closed”, look at the console, you’ll have a big url that corresponds to your choices, just copy it.</p>
+<p>
+
+<span >
+  <img src="/blog/static/2009/08/firebug2.png" alt=""  />
+</span>
+</p>
+<p>It will be of the form:</p>
+<pre><code>    &lt;url&gt;?&lt;data&gt;
+</code></pre>
+<ol start="6">
+<li>To simulate this form submission, you’ll need this command:</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl &lt;url&gt; -d &lt;data&gt; -k -L
+</code></pre></div><ol start="7">
+<li>However, there is a problem, you have to authenticate first. No sweat:</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash">curl https://isas/validate.php -d &amp;<span style="color:#75715e">#8216;StUdent=username&amp;searchin=200&amp;password=password&amp;submit=Submit&amp;#8217; -c cookies.txt -k -L</span>
+</code></pre></div><p>This will save the login cookies in a file named cookies.txt</p>
+<ol start="8">
+<li>So now we finalize the script:</li>
+</ol>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#75715e">#!/bin/bash
+</span><span style="color:#75715e"></span>
+<span style="color:#66d9ef">while</span> <span style="color:#f92672">((</span> <span style="color:#ae81ff">1</span> <span style="color:#f92672">))</span>
+
+<span style="color:#66d9ef">do</span>
+
+curl https://isas/validate.php -d ‘StUdent<span style="color:#f92672">=</span>username<span style="color:#ae81ff">\&amp;</span>searchin<span style="color:#f92672">=</span>200<span style="color:#ae81ff">\&amp;</span>password<span style="color:#f92672">=</span>pass<span style="color:#ae81ff">\&amp;</span>submit<span style="color:#f92672">=</span>Submit’ -c cookies.txt -k -L <span style="color:#ae81ff">\#</span>Change username and pass accordingly
+
+curl https://isas/registration/updateSpecialReg.php -d -k -L -b cookies.txt
+
+sleep 5s <span style="color:#ae81ff">\#</span>We don’t wanna hammer the server down 🙂
+
+<span style="color:#66d9ef">done</span>
+</code></pre></div><p>While I sleep on. 🙂</p>
+<p>PS0: If you can’t get this to work, read about HTTP 402.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

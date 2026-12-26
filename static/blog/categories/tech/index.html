@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>tech - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article-list">
+  <h1 class="list-title">tech</h1>
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2014/08/21/the-elusive-bug/">The elusive bug</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2014-08-21">August 21, 2014</time></span>
+
+  </div>
+  <section class="summary">
+    (Note: This is something that happened earlier this year. A recent discussion reminded me that I should write about it and here it is)
+Symptoms The bug description wasn’t very helpful. The users couldn’t scroll on their Macs on this one website. Only on a few Macs, not all of them (for one, no one could reproduce this locally). Other operating systems (including iOS) worked fine for them. Other websites scrolled just fine.  <a href="/blog/2014/08/21/the-elusive-bug/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2013/09/18/how-secure-are-indian-payment-gateways/">How secure are Indian payment gateways?</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-09-17">September 17, 2013</time></span>
+
+  </div>
+  <section class="summary">
+    India has a dearth of good payment gateways – most have obsolete difficult-to-use APIs requiring days, if not weeks, to integrate. They require at least a dozen documents (most of them need them sent through post) before they even let you inside their walled garden. Additionally, gateways have complicated plans – depending on your initial spending budget you can get a deal for 3% or otherwise end up paying 5%. Of course, you can also haggle.  <a href="/blog/2013/09/18/how-secure-are-indian-payment-gateways/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2013/07/24/kwallet-security-analysis/">KWallet Security Analysis</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-07-24">July 24, 2013</time></span>
+
+  </div>
+  <section class="summary">
+    KDE 4.12 comes with a KWallet GnuPG backend, which is more secure. More info here, including how to move existing wallets.
+(Note: Tom Leek has written a more detailed analysis on StackExchange.)
+I started using KWallet a few months ago to stop reusing same passwords on multiple sites. Using KDE Wallet plugin for Firefox, I setup my passwords to be automatically stored in a KWallet file, which was the best solution I found for Firefox on Linux (other than Lastpass, but it stores passwords remotely and is closed source, which I don’t prefer when dealing with passwords).  <a href="/blog/2013/07/24/kwallet-security-analysis/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2013/07/04/qtreeview-and-custom-filter-models/">QTreeView and custom filter models</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-07-04">July 04, 2013</time></span>
+
+  </div>
+  <section class="summary">
+    I’ve been learning PySide which is an amazingly easy library to get into GUI development. For an application I was developing, I needed a search filter for some hierarchical data represented by QTreeView. QSortFilterProxyModel is the default choice to add a filter to a QTreeView, but it, by default, applies the filter to all nodes from any root to leaf. If any node has to show up in the search result, all the nodes from a root to that node have to match the search filter, which is mostly useless for hierarchical data.  <a href="/blog/2013/07/04/qtreeview-and-custom-filter-models/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2013/03/03/streaming-to-twitch-tv-from-linux/">Streaming to twitch.tv from Linux</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-03-02">March 02, 2013</time></span>
+
+  </div>
+  <section class="summary">
+    I was looking to stream to twitch.tv from Linux, but none of the existing solutions were embedding the webcam over the captured desktop. Since twitch.tv works with rtmp, and existing scripts were using ffmpeg, it was easy to modify the script to add the camera as an overlay. Here’s the source for anyone interested:
+#!/bin/bash  API_KEY=&#34;live_...&#34; FPS=&#34;30&#34; INRES=&#34;1920x1200&#34; OUTRES=&#34;640x400&#34; ffmpeg -f x11grab -s &#34;$INRES&#34; -r &#34;$FPS&#34; -i :0.0 \ -f alsa -ac 2 -i default -vcodec libx264 -s &#34;$OUTRES&#34; \ -acodec libmp3lame -ab 128k -ar 44100 -threads 0 \ -vf &#34;movie=/dev/video0:f=video4linux2, scale=120:-1, setpts=PTS-STARTPTS [movie];[in] setpts=PTS-STARTPTS, [movie] overlay=main_w-overlay_w:main_h-overlay_h [out]&#34; \ -f flv &#34;rtmp://live.  <a href="/blog/2013/03/03/streaming-to-twitch-tv-from-linux/">Read More...</a>
+  </section>
+</article>
+
+  
+</main>
+
+  <nav class="paginator">
+    
+    <span class="nav-left faded">&lt; Prev</span>
+    
+
+    <span>1 / 2</span>
+
+    
+    <a class="nav-right" href="/blog/categories/tech/page/2/">Next &gt;</a>
+    
+  </nav>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

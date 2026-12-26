@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="admin">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>How secure are Indian payment gateways? - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-09-17">September 17, 2013</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/crypto">crypto</a>
+
+        <a href="/blog/categories/security">security</a>
+
+        <a href="/blog/categories/tech">tech</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/adler">adler</a>
+
+        <a href="/blog/tags/ccavenue">ccavenue</a>
+
+        <a href="/blog/tags/cryptography">cryptography</a>
+
+        <a href="/blog/tags/direcpay">direcpay</a>
+
+        <a href="/blog/tags/ebs">ebs</a>
+
+        <a href="/blog/tags/hmac">hmac</a>
+
+        <a href="/blog/tags/hsts">hsts</a>
+
+        <a href="/blog/tags/india">india</a>
+
+        <a href="/blog/tags/md5">md5</a>
+
+        <a href="/blog/tags/payment-gateways">payment gateways</a>
+
+        <a href="/blog/tags/payu">payu</a>
+
+        <a href="/blog/tags/payzippy">payzippy</a>
+
+        <a href="/blog/tags/rc4">rc4</a>
+
+        <a href="/blog/tags/security">security</a>
+
+        <a href="/blog/tags/sha">sha</a>
+
+        <a href="/blog/tags/transecute">transecute</a>
+
+        <a href="/blog/tags/zaakpay">zaakpay</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">How secure are Indian payment gateways?</h1>
+  <section class="body" itemprop="articleBody">
+    <p>India has a dearth of good payment gateways – most have obsolete difficult-to-use APIs requiring days, if not weeks, to integrate. They require at least a dozen documents (most of them need them sent through post) before they even let you inside their walled garden. Additionally, gateways have complicated plans – depending on your initial spending budget you can get a deal for 3% or otherwise end up paying 5%. Of course, you can also haggle. Above that most of them have a monthly/yearly maintenance fee. It’s a sad state of affairs – and part of the reason is because of the government policies making it very difficult to accept payments easily.</p>
+<p>I was very excited when Flipkart’s <a href="https://www.payzippy.com/merchants">Payzippy</a> launched recently. (NB: I wrote this post a while ago, but I waited while I contacted the gateways about the security issues before publishing). As I was skimming through their API document, I discovered they were using MD5 which is not considered cryptographically secure anymore. I looked deeper and found a few other security measures which, as a payment gateway, they should have taken. When I looked at other payment gateways, they had similar problems (some even much worse) and so I compiled a list of Indian payment gateways I could find and research about.</p>
+<p>First, some layman technical info.</p>
+<h2 id="how-payment-gateways-work">How payment gateways work</h2>
+<p>Indian payment gateways are asynchronous; the user is first redirected to the gateway where he/she enters his/her card details, and then redirected to the mandatory 3-D Secure/Securecode password verification. These redirects happen through the user’s browser. To verify that a transaction received by the gateway is associated with the right user and originated from the merchant – the merchant attaches a <a href="https://en.wikipedia.org/wiki/Message_authentication_code">message authentication code</a> (MAC) of the transaction which is transmitted to the gateway along with the transaction details. The MAC generation algorithm is gateway specific. Gateway at its own end will recompute and verify the MAC to make sure data hasn’t been tampered with and then proceeds with assessing the rest of the transaction. After it verifies the transaction it redirects back to the merchant with the status of the transaction and the MAC of the status so the merchant can verify the request originated from the gateway. These “handshakes” should be tamper proof, or bad things can happen.</p>
+<p>Not following along? Here’s a drawing to help you understand:</p>
+<p><a href="https://en.wikipedia.org/wiki/File:MAC.svg">
+
+<span >
+  <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/MAC.svg" alt="Message Authentication Code Flow"  />
+</span>
+</a></p>
+<p>The sender (merchant) has a secret key (shared with the gateway) and uses a predetermined MAC algorithm to generate a MAC string which is included in a hidden form field while redirecting him/her to the receiver (gateway).</p>
+<h2 id="a-bit-about-hashes">A bit about hashes</h2>
+<p>Why are MACs needed? They are used to ensure data integrity during redirects. MACs need to be tamper proof – otherwise a user could change the transaction amount in transit from merchant to gateway, or modify a failed transaction to look like a successful one. A naïve approach to implementing simple MACs is to use a common hashing algorithm (like SHA1 or MD5) with a shared secret key which is then appended to the data transmitted.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#75715e"># Method 1: Key as a suffix</span>
+mac <span style="color:#f92672">=</span> hash(message <span style="color:#f92672">+</span> key)
+
+<span style="color:#75715e"># Method 2: Key as a prefix</span>
+mac <span style="color:#f92672">=</span> hash(key <span style="color:#f92672">+</span> message)
+</code></pre></div><p>Both these approaches have flaws:</p>
+<ol>
+<li>When using key as a suffix with a <a href="https://en.wikipedia.org/wiki/MD5#Collision_vulnerabilities">collision prone hash algorithm like MD5</a> an attacker may modify the message in such a way that the MAC doesn’t change.</li>
+<li>When using key as a prefix (in addition to the previous vulnerability) an attacker could use <a href="https://en.wikipedia.org/wiki/Length_extension_attack">length extension attack</a> to add more information to the message.</li>
+</ol>
+<p>MACs like these depend on the collision resistance of the underlying hashing algorithm for security. One right way to preserve and validate integrity is to use <a href="https://en.wikipedia.org/wiki/HMAC">HMAC</a> which uses a nested hash calculation to make the hashes tamper proof. HMACs are meant for verifying integrity; using a hash function isn’t.</p>
+<h2 id="security-best-practices">Security best practices</h2>
+<p>I chose a few selected security practices which can result in possibly serious vulnerabilities. Of course, this is not an exhaustive list.</p>
+<h4 id="merchant-login-page-shouldn8217t-be-on-http">Merchant login page shouldn’t be on HTTP</h4>
+<p>Serving <a href="http://ferruh.mavituna.com/ssl-implementation-security-faq-oku/#_Toc198392035">login pages over HTTP</a> is insecure; it’d be trivial to redirect user to a fake login page, or modify the page in transit and give user a modified form to submit data to.</p>
+<h4 id="use-hsts">Use HSTS</h4>
+<p>Using the <a href="https://en.wikipedia.org/wiki/HTTP_Strict_Transport_Security">HTTP Strict Transport Security (HSTS)</a> header a site can tell the browser to always use HTTPS for that domain in the future. None of the gateways I researched were using HSTS. Most of them are using 301 redirects which are stored in the browser cache. But 301 redirects are URL specific, while HSTS is domain specific. i.e. 301 redirects a single page, HSTS redirects a complete domain. With HSTS (after the first visit by a user) the browser will never contact the site using HTTP again on any of the site pages. If a site isn’t using HSTS, the user cookies can be stolen by directing the user to visit a non HTTPS page while logged in or by redirecting them to a modified login page.</p>
+<h4 id="secure-cookies">Secure cookies</h4>
+<p>Cookies should be marked <a href="https://en.wikipedia.org/wiki/HTTP_cookie#Secure_cookie">Secure</a>, which tells the browser to transmit the cookie only when the request is HTTPS. So, even if a user opens an HTTP page (which shouldn’t exist), their cookie is never transmitted in clear text to the server. If the secure parameter doesn’t exist, an attacker could eavesdrop on a user’s session when an HTTP page is opened. Having access to the merchant’s cookie, the attacker could steal user data, reset keys or even worse.</p>
+<h4 id="hash-based-authentication">Hash based authentication</h4>
+<p>I explained MACs earlier in the post. While the above-mentioned security practices involve a malicious third party, this one just involves a malicious user. If a gateway is using a weak MAC generation algorithm, a user could spoof a request with a “transaction succeeded” message which will tell the merchant that the user has paid.</p>
+<h4 id="not-relying-on-8220security-through-obscurity8221">Not relying on “security through obscurity”</h4>
+<p>Security through obscurity may work in some cases, but it does not work in case of payment gateways at all. Firstly, this information (handshake algorithm, for example) is available through other means (eg: through e-commerce software code) and secondly, merchants, both existing and past, using the gateway have that information already.</p>
+<h2 id="payment-gateways-tested">Payment gateways tested</h2>
+<p>I included the following payment gateways in my research. Gateways are rated on a scale of 1 to 10. If any payment gateway is missing, leave the name and links in comments and I’ll update the post with my observations. Click on a gateway to directly jump to its review.</p>
+<p><a href="#ebs">EBS</a></p>
+<p><a href="#payu">Payu</a></p>
+<p><a href="#ccavenue">CCAvenue</a></p>
+<p><a href="#zaakpay">Zaakpay</a></p>
+<p><a href="#direcpay">Direcpay</a></p>
+<p><a href="#transecute">Transecute</a></p>
+<p><a href="#payzippy">Payzippy</a></p>
+<p><a href="#citruspay">Citruspay</a> (Added on 2013/10/02)</p>
+<p><a href="#juspay">Juspay</a> (Added on 2013/10/22)</p>
+<p>I tried to contact the gateways about the critical issues over three weeks before publishing this post. I sent a generic email because none of them had specialized email for reporting security issues. However, none of them replied to my later emails regarding their plans on fixing these issues. Clearly, the one who didn’t reply at all don’t care about user security at all, but the others didn’t fare well either.</p>
+<h2 id="observations">Observations</h2>
+<p>The following observations are based on what information I could find – I do not have an account to login and play around with any of them (test accounts are only available to customers). Even their documentation is a closely guarded secret. Thanks to search engines, I found API documentation or integration code for most of them, which I used to figure out how the communication between merchant and gateways was going on.</p>
+<h3 id="ebs"><a href="http://ebs.in/">EBS</a></h3>
+<p>The home page of EBS loads unencrypted over HTTP. Their login page is hosted on secure.ebs.in, but it’s also available on HTTP. Cookies are marked secure. HSTS is not implemented.</p>
+<p>EBS uses MD5 with hash(key | message), and calls it “secure hash method”, which is really not secure at all. A length extension attack is not effective here though, because the messages have a fixed data structure with separators.</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">Hash <span style="color:#f92672">=</span> MD5(secretKey<span style="color:#f92672">|</span>account_id<span style="color:#f92672">|</span>amount<span style="color:#f92672">|</span>reference_no<span style="color:#f92672">|</span>return_url<span style="color:#f92672">|</span>mode)
+</code></pre></div><p>This hash is embedded in HTML form. While redirecting back to the merchant, EBS uses the same key to <strong>encrypt</strong> data with RC4.</p>
+<p>Let’s talk about RC4 first – RC4 is a stream cipher. Stream ciphers create a pseudorandom stream, called keystring, based on the key. This keystring is bitwise XORed with the plain text to generate the ciphertext (and if XORed with the ciphertext gives back the plaintext because of the way XOR works). Stream ciphers have one very important requirement – the same key should never be used twice to encrypt messages.</p>
+<p>RC4 is also susceptible to <a href="https://en.wikipedia.org/wiki/Bit-flipping_attack">bit flipping attacks</a>. For example, EBS redirects back to merchant with a string containing “0” or “1” depending on whether a transaction succeeded. Even if a transaction fails at EBS’s end the user can just flip a bit to change 0 to 1 and the merchant will receive the transaction as valid. If you had to take away one thing from this post, remember this – “<strong>Encryption is not authentication</strong>“.</p>
+<p>EBS’s implementation of RC4 is also broken. RC4 has <a href="https://en.wikipedia.org/wiki/Fluhrer,_Mantin_and_Shamir_attack">weak encryption</a> for the initial part of keystream. It’s recommended that the first few thousand characters be discarded to prevent leaking the key. But EBS encrypts the message without discarding any part of the keystream.</p>
+<p>Lastly, this whole message encryption is an optional feature which is <strong>disabled by default.</strong></p>
+<p>To sum up, possible vulnerabilities in EBS:</p>
+<ul>
+<li>Secret key can be cracked easily, or a transaction state can be modified</li>
+<li>Spoofing gateway responses and requests</li>
+<li>Redirect user to a fake login page.</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://support.ebs.in/app/index.php?/default_import/Knowledgebase/Article/View/395/0/python-ebs-integration-kit-ver-25">Integration manual</a> (the manual is in the zip), “<a href="https://support.ebs.in/app/index.php?/Knowledgebase/Article/GetAttachment/448/88062">Secure hash validation manual</a>”</p>
+<p><strong>Gateway response:</strong> Only initial response, no follow up from their end.</p>
+<p><strong>Grade:</strong> 1/10</p>
+<h3 id="payu"><a href="https://www.payu.in/index">Payu</a></h3>
+<p>Payu redirects user to the secure site after which all connections and links are encrypted. Login page is not available over HTTP. Payu doesn’t use 301 redirects. Every time a user opens payu.in, HTTP page is loaded first. No HSTS implemented. Cookies are marked secure.</p>
+<p>PayU uses trivial MACs – SHA512 (key | message | salt) which has no known collisions. Although it’s quite likely in the future. Their hash exchange protocol is also resistant to length extension attack – during communication the hashes are computed for the message in normal and reverse order.</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Redirect user to a tampered login page.</li>
+<li><del>MAC is secure for now but needs to be future-proofed</del></li>
+</ul>
+<p><strong>Note:</strong> After I published this post, a <a href="http://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/comment-page-1/#comment-760">PayU engineer replied</a> and said that verifying a transaction is a necessary requirement for merchants who provide services before receiving funds.</p>
+<p><strong>Grade:</strong> 8/10</p>
+<p><strong>Source:</strong> <a href="http://www.translam.com/downloadfile.php?f=53.pdf">Integration document</a></p>
+<h3 id="ccavenue"><a href="http://www.ccavenue.com/">CCAvenue</a></h3>
+<p>Home page opens on HTTP. Login page also links to HTTP which then redirects to SSL page. A fake login page can be presented. Luckily, cookies are marked secure so at least existing sessions are safe from sniffing. No HSTS is implemented.</p>
+<p>CCAvenue uses Adler checksum – before writing this I had never even heard of it. Adler is an ancient checksum based on the sum of ASCII values in a string. The callback from gateway to merchant uses Adler again making a request easily tamperable. The return request has a character Y or N pointing to if the transaction succeeded among other details. Changing N to Y is simple – use the difference of (Y – N) and modify the checksum.</p>
+<p>After I contacted CCAvenue, they told me that they do not use Adler32 anymore and instead use encryption. I couldn’t find any information about their new protocol, but “encryption is not authentication”.</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Spoofing gateway responses and requests</li>
+<li>Redirect user to fake login page</li>
+</ul>
+<p>CCAvenue already has a poor track record in security – they were <a href="http://www.medianama.com/2011/05/223-ccavenue-hacked/">broken into</a> in 2011 with an SQL injection.</p>
+<p><strong>Grade:</strong> 1/10</p>
+<p><strong>Gateway response:</strong> Migrated away from Adler32</p>
+<p><strong>Source:</strong> <a href="http://world.ccavenue.com/downloads/CCAVenueWorldIntegrationManual.pdf">Integration document</a>, <a href="https://github.com/techjoomla/joomla-payments/blob/master/code/plugins/ccavenue/ccavenue.php">Sample implementation</a></p>
+<h3 id="zaakpay"><a href="https://www.zaakpay.com/">Zaakpay</a></h3>
+<p>Zaakpay redirects to secure page with a 301 redirect, but no HSTS here either. Cookies are marked secure. Zaakpay is the only gateway I researched which uses HMAC for verification. And is the only gateway to not have a “secret integration document” available only to customers.</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Redirect merchant to a spoof site on first load</li>
+</ul>
+<p><strong>Grade:</strong> 9/10</p>
+<p><strong>Source:</strong> <a href="https://www.zaakpay.com/developers/guide">API documentation (with sample codes)</a></p>
+<h3 id="direcpay"><a href="http://www.direcpay.com/direcpay/home.jsp">Direcpay</a></h3>
+<p>Login form exists on the home page which is served on HTTP which then submits to a HTTPS . Cookies are not marked secure. No HSTS.</p>
+<p>And you thought CCAvenue using Adler was bad? For encryption/decryption – ahem – DirecPay uses doubly encoded Base64. As if doing it twice makes it any more secure. Let me quote from their verbiage (in their documentation):</p>
+<blockquote>
+<p>Transaction parameters will be accepted from the merchant website in an encoded format to ensure that no data is tampered and transaction is processed in a secured fashion.</p>
+</blockquote>
+<blockquote>
+<p>The script for encryption / decryption logic of transaction parameters can be downloaded from the link:</p>
+</blockquote>
+<blockquote>
+<p><a href="http://www.timesofmoney.com/direcpay/downloads/dpEncodeRequest.zip">http://www.timesofmoney.com/direcpay/downloads/dpEncodeRequest.zip</a></p>
+</blockquote>
+<p>
+
+<span >
+  <img src="http://i.imgur.com/b7PO6i8.jpg" alt=""  />
+</span>
+</p>
+<p>I wouldn’t put it past them to be unable to stop basic SQL injections.</p>
+<p>Well, I’ll assume there’s no authentication.</p>
+<p><strong>(Note added on 2013-10-11:</strong> <em><a href="http://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/comment-page-1/#comment-773">Direcpay’s response</a> on using Base64 is that they have been migrating their customers to an API with encrypted communication since December 2012, however not all the merchants have moved yet. Newer merchants will use the new API. Nevertheless, my view on this is that using encryption may be better than Base64, but it’s still not the most secure way of doing things.</em>)</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Redirect users to a spoofed login page</li>
+<li>Sniff already logged in user cookies.</li>
+<li>Free for all – spoof gateway responses and requests</li>
+</ul>
+<p>Incidentally, Google India uses DirecPay for AdWords but they get to use a special API which uses PGP for communication. Indiatimes Shopping (DirecPay is owned by Times group) also gets a special API which uses something completely different.</p>
+<p><strong>Grade:</strong> 0/10 (Remember this is on a scale of 1 to 10)</p>
+<p><strong>Gateway response:</strong> None</p>
+<p><strong>Source:</strong> <a href="http://www.onlinetopper.com/admin/upload/DirecPay-Integration-Document.pdf">Integration document</a></p>
+<h3 id="transecute"><a href="http://www.transecute.com/">Transecute</a></h3>
+<p>Transecute login loads over HTTPS directly on a different domain (secure.transecute.com). HTTP is inaccessible (404) on that domain. No HSTS is implemented. At least cookies are marked secure.</p>
+<p>I couldn’t find Transecute’s integration document. I found an Opencart forum post with their integration code in PHP according to which it uses MD5 with (message|key)</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Modify text such that MAC hash remains same</li>
+<li>Redirect users to a fake login page during initial load</li>
+</ul>
+<p><strong>Grade:</strong> 6.5/10</p>
+<p>**Gateway response: **No follow up after initial response</p>
+<p><strong>Source:</strong> <a href="http://web.archive.org/web/20061216030217/http://support.transecute.com/transecute/servlet/KBServlet/faq2.html">Integration code</a> (archive link), <a href="http://forum.opencart.com/viewtopic.php?t=49614">Opencart forum post with same code</a></p>
+<h3 id="payzippy"><a href="https://www.payzippy.com/merchants">PayZippy</a></h3>
+<p>The newest kid on the block. At least it’s well designed. HSTS is not implemented. Home page redirects from HTTP to HTTPS. Cookies are not marked secure so cookies can be sniffed the first time user opens the HTTP page.</p>
+<p>Hash is complicated in PayZippy’s case – it’s up to the user to choose either MD5 and SHA1, but it’s still MAC(message | key), which can be tampered with. Their (official?) Magento extension is also using MD5 by default.</p>
+<p>Possible vulnerabilities:</p>
+<ul>
+<li>Modify text such that MAC hash remains same</li>
+<li>Redirect users to a fake login page during initial load</li>
+</ul>
+<p><strong>Grade:</strong> 6.5/10</p>
+<p>**Gateway response: **No follow up after initial response</p>
+<p><strong>Source:</strong> <a href="http://www.magentocommerce.com/magento-connect/catalog/product/view/id/19594/s/payzippy-payment-gateway-6011/">Magento integration</a>, Integration document received in email</p>
+<h3 id="citruspay"><a href="http://www.citruspay.com/">Citruspay</a></h3>
+<p>Login page is served over HTTP, which submits to HTTPS. Cookies are marked secure. No HSTS.</p>
+<p>CitrusPay is the second gateway which uses HMAC for verification.</p>
+<p><strong>Possible vulnerabilities:</strong></p>
+<ul>
+<li>Redirect user to a fake home page</li>
+</ul>
+<p><strong>Grade:</strong> 7.5/10</p>
+<p><strong>Source:</strong> <a href="http://projects.linkites.com/Citrus/Integration%20Related%20Docs/Citruspay_Merchant_Integration.pdf">Integration document</a>, <a href="https://gist.github.com/ombagrao22/5132114">Sample integration code</a></p>
+<h3 id="juspay"><a href="http://juspay.in">JusPay</a></h3>
+<p>The homepage of JusPay opens on HTTP, with no redirects. The merchant site is a subdomain (merchant.juspay.in) linked on the home page. It’ll redirect to HTTPS, but there are no 301 redirects. Cookies are tagged secure.</p>
+<p>JusPay has 2 solutions for acccepting payments:</p>
+<ul>
+<li>IFrame checkout –  a JusPay page is displayed in a frame at the merchant’s site and the user can enter their details.</li>
+<li>Inline checkout – The user enters the credit card details on the merchant’s site itself</li>
+</ul>
+<p>Both are different from how other gateways are doing things. The CC details are input on the merchant site directly. In the IFrame, the data goes directly to JusPay, and in Inline the data goes to merchant’s server which then communicates to JusPay (server to server). I hope they have a strict requirement of HTTPS on merchant checkout pages.</p>
+<p>JusPay is not using any MAC. That works for inline checkout because their communication happens server to server, i.e. the user can’t tamper with the traffic. On return from JusPay, payment status verification is mandatory, which should provide security for IFrame. But none of their integration handled that verification, it’s up to the merchant write that piece of code. It might be an issue if the merchant just checks the final status of the transaction and doesn’t check the amount and other details, which could have been tampered with.</p>
+<p><strong>Possible vulnerabilities:</strong></p>
+<ul>
+<li>Redirect user to a fake home page.</li>
+<li>IFrame option might have issues depending on how the merchant handles the payment reconciliation.</li>
+</ul>
+<p><strong>Grade:</strong> 6.5/10</p>
+<p><strong>Source:</strong> <a href="https://merchant.juspay.in/merchant/inline-checkout-demo">Demos on their merchant site</a>, <a href="https://bitbucket.org/juspay/public_juspay_python_client/src/a35c8d89c681c56304bd2a12afe4ce64564e3a43/example.py?at=master">integration code</a></p>
+<h2 id="conclusion">Conclusion</h2>
+<p>I didn’t grade on some things – XSS, CSRF, iframe embedding, vulnerable software, server misconfiguration – you get the idea. Those are, in many cases, result of bugs. Bad design decisions <em>aren’t</em> bugs though. Overall this post should give a good idea if you are looking for a payment gateway to choose from. It’s great that Zaakpay is doing many things right. Now only if they could redesign their UI.</p>
+<p>None of the gateways use HSTS – which I consider a huge security issue in some of them when coupled with other issues. HSTS is not perfect – there’s the first page load which can still be tampered with, but it’s better than 301 redirects and infinitely better than serving all pages on an insecure channel. And it’s not at all complicated to set up.</p>
+<p>MD5 is the favourite method among many gateways – Transecute, PayZippy and EBS use it. It’s surprising that developers still believe that MD5 for something this important and sensitive is appropriate.</p>
+<p>PCI-DSS is useless. Every gateway has PCI DSS certification when they are clearly not secured at all. PCI-DSS deals with how credit card data is handled – which they might be adhering to. But when it comes to handling transactions PCI-DSS says nothing about that.</p>
+<p>What I found disappointing was that the gateways (except Zaakpay and to a lesser extent Payu) do not seem to be taking security seriously and have not been upfront about these flaws to their customers. Security should be a priority, rather than an afterthought. Bad security choices made consciously while designing the system encourage bad security practices throughout the rest of the system. Furthermore, by keeping their security practices unpublished, they have avoided the kind of public scrutiny which could have caught these design flaws long ago.</p>
+<h2 id="epilogue">Epilogue</h2>
+<p>Before I wrap up, <a href="https://en.wikipedia.org/wiki/Timing_attack">ti</a><a href="https://en.wikipedia.org/wiki/Timing_attack">ming attacks</a> are worth a mention – since all gateways are using MACs some way or the other, all of them are vulnerable to timing attacks. None of the integration code I read had special protection against these. A timing attack works on information leaked by lazy comparison between two strings. Consider these two comparisons for example:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-bash" data-lang="bash"><span style="color:#75715e"># Comparison 1</span>
+python -m timeit <span style="color:#e6db74">&#39;&#34;abcd&#34; == &#34;abce&#34;&#39;</span>
+<span style="color:#ae81ff">10000000</span> loops, best of 3: 0.0329 usec per loop
+
+<span style="color:#75715e"># Comparison 2</span>
+python -m timeit <span style="color:#e6db74">&#39;&#34;abcd&#34; == &#34;qwer&#34;&#39;</span>
+<span style="color:#ae81ff">10000000</span> loops, best of 3: 0.0293 usec per loop
+</code></pre></div><p>Note the time difference between comparison 1 and 2. Using this time difference it’s not difficult to compute the right hash (without knowing the key at all) one character at a time. It’s not practical in many cases because there’s too much noise – but if a merchant is running a site on a shared host things become quite a bit easier. The search range is very small – there are only 16 hexadecimal characters. If you are a merchant with a gateway using MACs – make sure to use a comparison function which doesn’t do lazy comparison.</p>
+<p><strong>Disclaimer:</strong> This post is for informative purposes only. I don’t condone the use of any of the vulnerabilities highlighted here for any unlawful use.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

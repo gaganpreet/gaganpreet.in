@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="admin">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>zsh is really awesome - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2012-01-31">January 31, 2012</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/scripting">scripting</a>
+
+        <a href="/blog/categories/tech">tech</a>
+
+    </span>
+
+
+  </div>
+  <h1 class="headline" itemprop="headline">zsh is really awesome</h1>
+  <section class="body" itemprop="articleBody">
+    <p>A few months ago, I decided to try out zsh as my default shell. It’s very similar to bash, but is much more powerful. My favourite features so far:</p>
+<ol>
+<li><strong>Shared command line history</strong> among all sessions. I usually have at least 4-5 shells open, and the command history being shared among them is awesome. Means I don’t have to hunt in which shell I typed that huge pipe command, it’s just available across all the shells!</li>
+<li><strong>Better file globbing</strong>. <em>ls **/</em>, simulates find. Replacing ls by another command is equivalent to find -exec. Less typing!</li>
+<li><strong>Programmable prompt</strong>.  My zsh shows the git/svn branch name in the prompt itself.  People have gone so far to have written a prompt which displays the <a href="http://stevelosh.com/blog/2010/02/my-extravagant-zsh-prompt/">battery status right there</a>. One word, zsh is extensible, very extensible. zsh also has two prompts, one which appears on the left side (the normal one), and another on the right side.</li>
+<li><strong>Auto-completion</strong> built in. bash-completion offers many of the auto completion features, but zsh has far more commands in the list.</li>
+<li><strong>Command arguments expansion.</strong> Pressing tab on a command with wildcards/backtick commands expands them. So something like <em>ls *avi</em>, will actually fill in in all the .avi files in the prompt, so I know what’s going on.</li>
+</ol>
+<h2 id="you-don8217t-even-have-to-bother-with-your-zshrc">You don’t even have to bother with your zshrc</h2>
+<p>My zsh experience improved ten-fold after I installed robbyrussel’s <a href="https://github.com/robbyrussell/oh-my-zsh">oh-my-zsh</a>. Setting it up is just two commands (and another for changing your default shell):</p>
+<p>oh-my-zsh will provide plugins (git, yum, deb, svn etc) , themes (I currently use afowler), a lot of sane configuration options, and better keyboard shortcuts.</p>
+<p>You won’t go back to bash once you use zsh. 🙂</p>
+<script type="application/javascript" src="https://gist.github.com/gaganpreet/1393913.js"></script>
+
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

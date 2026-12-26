@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>fun on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/categories/fun/</link>
+    <description>Recent content in fun on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2009 08:51:38 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/categories/fun/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kulbir needs an intervention</title>
+      <link>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</link>
+      <pubDate>Fri, 20 Nov 2009 08:51:38 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</guid>
+      <description>Do you know that his videocache plugin caches only one version of the youtube video? That means if someone has seen a low quality version and they want to see the higher quality version – they can’t.
+We (I, Rishabh and Sanrag) went to his lab to force him to fix that.
+Now the list of WTF’s
+  He sits in CIE (Center for Internet Explorer).
+  His working notebook:</description>
+    </item>
+    
+    <item>
+      <title>How to piss off a MS fanboy</title>
+      <link>https://gaganpreet.in/blog/2009/09/12/how-to-piss-off-a-ms-fanboy/</link>
+      <pubDate>Sat, 12 Sep 2009 17:23:34 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/09/12/how-to-piss-off-a-ms-fanboy/</guid>
+      <description>Situation: Me and the MS fanboy were chatting about some random stuff and as usual were not in agreement.
+MS Fanboy: Sucker !
+me: Sure
+Whatever gives you pleasure
+MS Fanboy: Right now…closing this chat window
+me: Be my guest
+MS Fanboy: wtf !… u opened it again… biatch
+me: Why don’t you try the “block” feature instead
+MS Fanboy: Why don’t u just stop pinging me instead of suggesting alternatives</description>
+    </item>
+    
+    <item>
+      <title>Robot form submission – Part 2</title>
+      <link>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</link>
+      <pubDate>Tue, 11 Aug 2009 22:18:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</guid>
+      <description>Ankit wrote a nice post about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀
+Ingredients: Firefox, bash, curl, a bit of common-sense
+  First of all, install two Firefox extensions – Web Developer and Firebug.</description>
+    </item>
+    
+    <item>
+      <title>Wireless drivers</title>
+      <link>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</link>
+      <pubDate>Fri, 30 Jan 2009 20:24:33 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</guid>
+      <description>Q: Why do some people get mad while installing wireless drivers?
+Ans: Because they use Atheros chipsets and have to install madwifi.
+Courtesy: The one who pwns Santa.</description>
+    </item>
+    
+    <item>
+      <title>The not-so-late post exams post</title>
+      <link>https://gaganpreet.in/blog/2008/12/12/the-not-so-late-post-exams-post/</link>
+      <pubDate>Fri, 12 Dec 2008 18:08:11 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/12/12/the-not-so-late-post-exams-post/</guid>
+      <description>I don’t know what’s gotten into me, but with each passing semester I feel less inclined towards ‘studying’. This time, I didn’t even bother to do any pre-preparation for the exams (yeah, there was a time I used to do that) and just prepared for the exams at the moment.
+And what do you do in an exam in which you’re totally blank? Think of answers like this:
+Compilers:
+If you were purchasing a compiler, what five features would you consider important?</description>
+    </item>
+    
+    <item>
+      <title>A story long (really long) time back</title>
+      <link>https://gaganpreet.in/blog/2008/11/09/a-story-long-really-long-time-back/</link>
+      <pubDate>Sat, 08 Nov 2008 21:24:08 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/11/09/a-story-long-really-long-time-back/</guid>
+      <description>Now this specific guy, let’s call him Mr. X, was a bit high and this other guy, let’s call him Mr. Y, was bothered that X was blasting songs at a loud volume in the owl hours with the ITWS exam due the next day.
+Y goes to X’s room to tell him to keep it down. The conversation (would probably have) went something like this:
+Y: abe yaar volume kam kar le.</description>
+    </item>
+    
+    <item>
+      <title>Night-out adventures</title>
+      <link>https://gaganpreet.in/blog/2007/10/26/night-out-adventures/</link>
+      <pubDate>Fri, 26 Oct 2007 00:01:55 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/10/26/night-out-adventures/</guid>
+      <description>All right! I’m out of hibernation, finally. 😀 I hadn’t planned to write anything till after exams, but anyway.
+For the last 3-4 days, my room has had a new guest. A mouse. Roving around in the room as if it was its own personal property. Hell, it isn’t mine either, but at least I pay the rent. 😉 Let me tell you firstly, that in general I don’t like mouses.</description>
+    </item>
+    
+  </channel>
+</rss>

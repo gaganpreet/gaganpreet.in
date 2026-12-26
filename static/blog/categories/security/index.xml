@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>security on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/categories/security/</link>
+    <description>Recent content in security on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 17 Sep 2013 19:03:48 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/categories/security/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How secure are Indian payment gateways?</title>
+      <link>https://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/</link>
+      <pubDate>Tue, 17 Sep 2013 19:03:48 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/09/18/how-secure-are-indian-payment-gateways/</guid>
+      <description>India has a dearth of good payment gateways – most have obsolete difficult-to-use APIs requiring days, if not weeks, to integrate. They require at least a dozen documents (most of them need them sent through post) before they even let you inside their walled garden. Additionally, gateways have complicated plans – depending on your initial spending budget you can get a deal for 3% or otherwise end up paying 5%. Of course, you can also haggle.</description>
+    </item>
+    
+    <item>
+      <title>KWallet Security Analysis</title>
+      <link>https://gaganpreet.in/blog/2013/07/24/kwallet-security-analysis/</link>
+      <pubDate>Wed, 24 Jul 2013 18:08:22 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/07/24/kwallet-security-analysis/</guid>
+      <description>KDE 4.12 comes with a KWallet GnuPG backend, which is more secure. More info here, including how to move existing wallets.
+(Note: Tom Leek has written a more detailed analysis on StackExchange.)
+I started using KWallet a few months ago to stop reusing same passwords on multiple sites. Using KDE Wallet plugin for Firefox, I setup my passwords to be automatically stored in a KWallet file, which was the best solution I found for Firefox on Linux (other than Lastpass, but it stores passwords remotely and is closed source, which I don’t prefer when dealing with passwords).</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>computers on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/categories/computers/</link>
+    <description>Recent content in computers on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 21 Aug 2014 14:59:57 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/categories/computers/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The elusive bug</title>
+      <link>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</link>
+      <pubDate>Thu, 21 Aug 2014 14:59:57 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</guid>
+      <description>(Note: This is something that happened earlier this year. A recent discussion reminded me that I should write about it and here it is)
+Symptoms The bug description wasn’t very helpful. The users couldn’t scroll on their Macs on this one website. Only on a few Macs, not all of them (for one, no one could reproduce this locally). Other operating systems (including iOS) worked fine for them. Other websites scrolled just fine.</description>
+    </item>
+    
+    <item>
+      <title>Robot form submission – Part 2</title>
+      <link>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</link>
+      <pubDate>Tue, 11 Aug 2009 22:18:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</guid>
+      <description>Ankit wrote a nice post about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀
+Ingredients: Firefox, bash, curl, a bit of common-sense
+  First of all, install two Firefox extensions – Web Developer and Firebug.</description>
+    </item>
+    
+    <item>
+      <title>My dream laptop ;-)</title>
+      <link>https://gaganpreet.in/blog/2007/06/28/my-dream-laptop/</link>
+      <pubDate>Thu, 28 Jun 2007 11:51:22 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2007/06/28/my-dream-laptop/</guid>
+      <description>I was getting really bored so I decided to have some fun and went to Alienware and configure my ‘dream system’ 😉 . Just for fun anyway; here’s the configuration.
+I chose the Area-51 m9750 as my base system (with a cost of $2099)
+The graphics card: Well, this had to be the best, didn’t it? I chose Dual 512MB GeForce Go 7950 GTX (Yeah, that makes it 1GB 😉 and even Vista doesn’t support it right now.</description>
+    </item>
+    
+  </channel>
+</rss>

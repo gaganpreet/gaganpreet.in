@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>internet on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/categories/internet/</link>
+    <description>Recent content in internet on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 11 Aug 2009 22:18:30 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/categories/internet/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Robot form submission – Part 2</title>
+      <link>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</link>
+      <pubDate>Tue, 11 Aug 2009 22:18:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</guid>
+      <description>Ankit wrote a nice post about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀
+Ingredients: Firefox, bash, curl, a bit of common-sense
+  First of all, install two Firefox extensions – Web Developer and Firebug.</description>
+    </item>
+    
+    <item>
+      <title>Accidently ate part of my CPU =S</title>
+      <link>https://gaganpreet.in/blog/2008/02/03/accidently-ate-part-of-my-cpu-s/</link>
+      <pubDate>Sat, 02 Feb 2008 21:44:49 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2008/02/03/accidently-ate-part-of-my-cpu-s/</guid>
+      <description>Stumbled upon this post, it’s really hilarious.
+This guy (HauntSheep), made this post that started it all ( 😀 ):
+  Hey guys, i was smashing apart my old CPU because i was bored and one of the pieces went into my mouth, i was eatin a hotcross bun at the time and i swallowed it down, it was a piece from inside
+Shouldnt be too harmful aye?
+Was only 1-3 small pieces i ate, about 2-3mm squared</description>
+    </item>
+    
+  </channel>
+</rss>

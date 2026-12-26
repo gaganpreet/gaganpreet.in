@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="admin">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>Stripe CTF 3 write up - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2014-02-05">February 05, 2014</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/hacking">hacking</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/ctf">ctf</a>
+
+        <a href="/blog/tags/ctf3">ctf3</a>
+
+        <a href="/blog/tags/ddos">ddos</a>
+
+        <a href="/blog/tags/goraft">goraft</a>
+
+        <a href="/blog/tags/sha1">sha1</a>
+
+        <a href="/blog/tags/sqlcluster">sqlcluster</a>
+
+        <a href="/blog/tags/stripe">stripe</a>
+
+        <a href="/blog/tags/stripe-ctf">stripe-ctf</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">Stripe CTF 3 write up</h1>
+  <section class="body" itemprop="articleBody">
+    <p><a href="http://stripe-ctf.com/">Stripe CTF</a> 3 finished a few days ago. The latest CTF focussed on distributed systems, instead of security. I have read about distributed systems but getting to develop one was a good learning experience. Unfortunately, it took me a while to solve the last level, and after the capturing the flag I didn’t have time to go back and optimize my code for the other levels. I will walk through my solutions here.</p>
+<h3 id="level-0">Level 0</h3>
+<p><strong>Given a path to a dictionary file, and a text file as input, print words which are not in the dictionary wrapped in &lt;&gt;</strong></p>
+<p>The non-optimized solution was implemented in Ruby, which built the word array and performed an O(n) lookup for every word, resulting in a O(mn) running time. Hash tables and bloom filters sprang to my mind immediately. I wrote my solution in Python:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python">words <span style="color:#f92672">=</span> open(path)<span style="color:#f92672">.</span>read()<span style="color:#f92672">.</span>splitlines()
+
+entries <span style="color:#f92672">=</span> set(words)
+
+output <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span>
+<span style="color:#66d9ef">for</span> line <span style="color:#f92672">in</span> sys<span style="color:#f92672">.</span>stdin:
+    <span style="color:#66d9ef">for</span> word <span style="color:#f92672">in</span> re<span style="color:#f92672">.</span>split(<span style="color:#e6db74">&#39;([^ </span><span style="color:#ae81ff">\n</span><span style="color:#e6db74">]+)&#39;</span>, line):
+        w <span style="color:#f92672">=</span> word<span style="color:#f92672">.</span>strip()
+        <span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> w <span style="color:#f92672">or</span> w<span style="color:#f92672">.</span>lower() <span style="color:#f92672">in</span> entries:
+            output <span style="color:#f92672">+=</span> word
+        <span style="color:#66d9ef">else</span>:
+            output <span style="color:#f92672">+=</span> <span style="color:#e6db74">&#39;&amp;lt;{0}&amp;gt;&#39;</span><span style="color:#f92672">.</span>format(word)
+
+</code></pre></div><p>This basic solution netted me 340 points and I moved on to the next level.</p>
+<h3 id="level-1">Level 1</h3>
+<p><strong>Git commit a commit message with SHA1 hash lexicographically smaller than 000001, before the bot does.</strong></p>
+<p>The non-optimized solution was written in shell, using git commands to generate hashes which involves spawning a new process – a very slow operation. Git commits are SHA1 hashes. Assuming the hashes are evenly distributed, one in 16^6 (= 2^24 = 16777216) hashes will match the given criteria, which is about 17 million. I used Python multiprocess Pool map to generate 2 million hashes in ~8 seconds:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">commit_hash</span>(nonce):
+
+    body <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;&#39;tree {2}
+</span><span style="color:#e6db74">parent {3}
+</span><span style="color:#e6db74">author CTF user &amp;lt;me@example.com&amp;gt; {0} +0000
+</span><span style="color:#e6db74">committer CTF user &amp;lt;me@example.com&amp;gt; {0} +0000
+</span><span style="color:#e6db74">
+</span><span style="color:#e6db74">Mined a GitCoin!
+</span><span style="color:#e6db74">nonce {1}
+</span><span style="color:#e6db74">&#39;&#39;&#39;</span><span style="color:#f92672">.</span>format(timestamp, nonce, tree, parent)
+
+    sha1 <span style="color:#f92672">=</span>  hashlib<span style="color:#f92672">.</span>sha1(<span style="color:#e6db74">&#39;commit {0}&amp;#92;&amp;#48;{1}&#39;</span><span style="color:#f92672">.</span>format(len(body), body))<span style="color:#f92672">.</span>hexdigest()
+
+    <span style="color:#66d9ef">if</span> sha1 <span style="color:#f92672">&amp;</span>lt; <span style="color:#e6db74">&#39;000001&#39;</span>:
+        commit <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;commit/commit&#39;</span> <span style="color:#f92672">+</span> nonce
+        f <span style="color:#f92672">=</span> open(commit, <span style="color:#e6db74">&#39;w&#39;</span>)
+        f<span style="color:#f92672">.</span>write(body)
+        f<span style="color:#f92672">.</span>close()
+        sys_stdin(<span style="color:#e6db74">&#39;git hash-object -t commit -w &#34;{0}&#34;&#39;</span><span style="color:#f92672">.</span>format(commit))
+        sys_stdin(<span style="color:#e6db74">&#39;git reset --hard &#34;{0}&#34; &amp;gt; /dev/null&#39;</span><span style="color:#f92672">.</span>format(sha1))
+        sys_stdin(<span style="color:#e6db74">&#39;git push origin master&#39;</span>)
+
+<span style="color:#66d9ef">def</span> <span style="color:#a6e22e">solve</span>():
+    step <span style="color:#f92672">=</span> <span style="color:#ae81ff">100</span>
+    p <span style="color:#f92672">=</span> Pool(step)
+    <span style="color:#66d9ef">for</span> c <span style="color:#f92672">in</span> xrange(<span style="color:#ae81ff">0</span>, <span style="color:#ae81ff">2000000</span>, step):
+        a <span style="color:#f92672">=</span> []
+        <span style="color:#66d9ef">for</span> counter <span style="color:#f92672">in</span> xrange(c, c <span style="color:#f92672">+</span> step):
+            nonce <span style="color:#f92672">=</span> str(counter)
+            a<span style="color:#f92672">.</span>append(nonce)
+
+        p<span style="color:#f92672">.</span>map(commit_hash, a)
+
+</code></pre></div><p>This also had a player-vs-player round, but the high latency of my connection meant I was at a huge loss.</p>
+<h3 id="level-2">Level 2</h3>
+<p><strong>Implement a DDoS protection for “Shield”. Some attackers were sending a lot of requests (elephants), breaking the servers for legitimate users (mice).</strong></p>
+<p>The shield was implemented in Node.js, originally letting all requests through. I modified the code to reject requests based on the average requests and added a rudimentary idleness check:</p>
+<div class="highlight"><pre style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4"><code class="language-python" data-lang="python"><span style="color:#66d9ef">if</span> (timeNow <span style="color:#f92672">-</span> lastRequestTS <span style="color:#f92672">&amp;</span>lt;<span style="color:#f92672">=</span> <span style="color:#ae81ff">1000</span> <span style="color:#f92672">&amp;&amp;</span>
+    requestCount <span style="color:#f92672">&amp;</span>gt; <span style="color:#ae81ff">20</span> <span style="color:#f92672">&amp;&amp;</span>
+    ipRequestCount <span style="color:#f92672">&amp;</span>gt; requestCount <span style="color:#f92672">/</span> ipCount <span style="color:#f92672">/</span> <span style="color:#ae81ff">5</span>) {
+    rejectRequest(reqData);
+}
+<span style="color:#66d9ef">else</span> {
+    this<span style="color:#f92672">.</span>proxies[<span style="color:#ae81ff">0</span>]<span style="color:#f92672">.</span>proxyRequest(reqData<span style="color:#f92672">.</span>request, reqData<span style="color:#f92672">.</span>response, reqData<span style="color:#f92672">.</span>buffer);
+}
+</code></pre></div><h3 id="level-3">Level 3</h3>
+<p><strong>Implement a distributed search engine. You are given <strong>a master node with 3 slave nodes and</strong> 4 minutes for indexing. Each node is limited to 500 MB of RAM. Queries will be dictionary words only. Results should include any suffixes/prefixes (eg: fan should also return results for fancy or infant).</strong></p>
+<p>The non-optimized solution was implemented in Scala. The master node would query all 3 nodes for the search results… and return result only for the first one. Very inefficient, to say the least. I started modifying the solution to distribute the searches across 3 nodes and combining the results in the master, but Scala turned out to be a difficult language to hack in. I moved back to Python and threw together a small Flask app which copied the directory contents to /tmp/ (I tried /dev/shm first, but there wasn’t enough space) and used grep to get the search results (grep is <a href="http://lists.freebsd.org/pipermail/freebsd-current/2010-August/019310.html">fast, <em>really fast</em></a>). After a couple of tries, I got to the next level.</p>
+<p>I am not really satisfied with my solution, because search is an interesting problem and I did this without building any index. I was hoping to come back to this problem and implement it with suffix arrays and will try to write one soon.</p>
+<h3 id="level-4">Level 4</h3>
+<p><strong>Build a distributed SQLite Cluster with 5 nodes. The servers listen on Unix sockets. There’s an evil Octopus though, which simulates TCP latency and lossy connections. The nodes in the SQLite cluster had to be replicated to stay in sync. Scoring was based on how many successful queries you answered, minus the network traffic.</strong></p>
+<p>This was unarguably the toughest problem in the CTF. I went through the <a href="https://ramcloud.stanford.edu/wiki/download/attachments/11370504/raft.pdf">Raft paper</a> to understand how I could implement a distributed system, but it would have been difficult to write a Raft implementation from scratch (some folks did though). I found <a href="https://github.com/goraft/raftd/">raftd</a>, which is a sample implementation of <a href="https://github.com/goraft/raft/">goraft</a>. The non-optimized code was based on raftd, with almost the same structure.</p>
+<p>I started integrating the raftd code in the sqlcluster code, which turned out to be a lot harder than I had imagined. In raft, only the leader can perform actions, the slaves must forward their requests to the leader for responses. Forwarding was easy, but the responses could get lost due to Octopus. However, every query eventually did make it to each node, so I set up a local cache of queries and poll the cache to check if the response was ready and return it.</p>
+<p>It was easy to capture the flag once I got my distributed failover working. But I wanted to optimize it more and looked at decreasing my network traffic first. I tried gzip but it doesn’t compress small strings too well. I realized I could compress queries by representing each word with a single character (eg: SELECT with !). I shaved off almost 100 bytes from each query. To speed up query responses, I put my query forwarding in a goroutine for concurrency. Finally, I added in memory SQLite instead of using a file in /tmp/. After a few hundred tries, I got my highest score of 2723, 5 ranks short of the leaderboard.</p>
+<p>My solution for level 4 on <a href="https://github.com/gaganpreet/stripe-ctf3-level4">Github</a>.</p>
+<h3 id="summary">Summary</h3>
+<p>I really liked the focus on distributed systems. It gave a chance to get acquainted with how scaling works. The scoring system was an interesting twist. My only gripe was the huge variance in scoring on the same code. It’d be nice to have advanced test cases for each level for the next time where you get to play with real world test cases.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

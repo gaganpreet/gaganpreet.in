@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>Permission Denied - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+    <h3>This content on this page was written a long time ago. It might not be accurate or has opinions which have changed/evolved over time.</h3>
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-11-05">November 05, 2010</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/linux">Linux</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/at_fdcwd">AT_FDCWD</a>
+
+        <a href="/blog/tags/chmod">chmod</a>
+
+        <a href="/blog/tags/linux">Linux</a>
+
+        <a href="/blog/tags/permission-denied">permission denied</a>
+
+        <a href="/blog/tags/rm">rm</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">Permission Denied</h1>
+  <section class="body" itemprop="articleBody">
+    <p><strong>Update: The problem is solved now, it was because the parent directory had the +i flag set.</strong></p>
+<p>I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.</p>
+<p><strong>geekbox:/media/7/ #</strong> rm file.iso</p>
+<p>rm: cannot remove `file.iso’: Permission denied</p>
+<p>No problem, huh? Did everything I could think of:</p>
+<p><strong>geekbox:/media/7/ #</strong> rm -f file.iso</p>
+<h3 id="permissions">Permissions?</h3>
+<p>**geekbox:/media/7/ # **chmod 777 file.iso</p>
+<p>**geekbox:/media/7/ # **chown root:root file.iso</p>
+<p><strong>geekbox:/media/7/ #</strong> rm -f file.iso</p>
+<p>rm: cannot remove `file.iso’: Permission denied</p>
+<h3 id="filesystem-problems">Filesystem problems?</h3>
+<p><strong>geekbox:/media/7/ #</strong> fsck -f /dev/sdc2</p>
+<p>7: 194131/31514624 files (0.3% non-contiguous), 119735268/126050006 blocks</p>
+<h3 id="corrupted-file">Corrupted file?</h3>
+<p><strong>geekbox:/media/7/ #</strong> dd if=file.iso of=/dev/null</p>
+<p>7472920576 bytes (7.5 GB) copied, 302.342 s, 24.7 MB/s</p>
+<h3 id="immutable-bit-set">Immutable bit set?</h3>
+<p><strong>geekbox:/media/7/ #</strong> lsattr file.iso</p>
+<p>————-e- file.iso</p>
+<p><strong>strace points me to this:</strong></p>
+<p>unlinkat(AT_FDCWD, “file.iso”, 0) = -1 EACCES (Permission denied)</p>
+<p><strong>I got my disk space back at least,</strong></p>
+<p><strong>geekbox:/media/7/ #</strong> echo “” &gt; file.iso</p>
+<p>But now I’m stuck with a file I don’t know what to do with.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

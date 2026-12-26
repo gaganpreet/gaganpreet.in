@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="author" content="gagan">
+<meta name="generator" content="Hugo 0.79.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>Fixing crackling audio on USB powered speakers and Raspberry Pi - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article">
+  
+  
+  
+<article class="single" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2020-08-26">August 26, 2020</time></span>
+
+
+    <span class="key">in</span>
+    <span class="val">
+
+        <a href="/blog/categories/hacking">hacking</a>
+
+    </span>
+
+
+    <br>
+    <span class="key">tags:</span>
+    <span class="val">
+
+        <a href="/blog/tags/raspberry-pi">raspberry-pi</a>
+
+        <a href="/blog/tags/crackling">crackling</a>
+
+        <a href="/blog/tags/popping">popping</a>
+
+        <a href="/blog/tags/usb">usb</a>
+
+    </span>
+
+  </div>
+  <h1 class="headline" itemprop="headline">Fixing crackling audio on USB powered speakers and Raspberry Pi</h1>
+  <section class="body" itemprop="articleBody">
+    <h3 id="powering-usb-speakers-from-raspberry-pi">Powering USB speakers from Raspberry Pi</h3>
+<p>I recently set up Mycroft (an open source personal assistant) on my Raspberry Pi. I bought a set of cheap speakers which run on USB power and plugged them into the 3.5mm output and the power cable to a USB port on the Pi itself. Right away I heard constant crackling noises coming out of the speakers. I figured I had a set of defective speakers but I could not reproduce this when I tried the same setup with my laptop.</p>
+<h3 id="solution-1---separate-wall-charger">Solution 1 - Separate wall charger</h3>
+<p>I did some digging, and it turned out that this is a common problem. The reason for the static noise is that both Pi and speakers share the same power source, which transforms to analog noise in the output of the speaker. For the time being, I powered the speakers from a spare USB wall adapter I had lying around and the noise disappeared.</p>
+<h3 id="solution-2---ground-loop-isolator">Solution 2 - Ground loop isolator</h3>
+<p>Another remark I came across was a suggestion to connect the speakers via a small device called the ground loop isolator. It&rsquo;s a little device with two female 3.5mm audio ports. One side for input and another for output. I was curious if it&rsquo;d actually work and I ordered one from Aliexpress for a couple of euros. I received the ground loop isolator in my mail and it worked like a charm. Speakers are now powered directly from the Raspberry Pi and the 3.5mm cable plugged into the same device with the ground loop isolator in between.</p>
+<h4 id="conclusion">Conclusion</h4>
+<p>If your USB powered speakers are generating static noise on your Raspberry Pi: either invest in a <strong>separate wall charger</strong> for the speakers OR a <strong>ground loop isolator</strong>.</p>
+
+  </section>
+</article>
+
+</main>
+
+
+  <div id="disqus_thread"></div>
+<script type="application/javascript">
+    var disqus_config = function () {
+    
+    
+    
+    };
+    (function() {
+        if (["localhost", "127.0.0.1"].indexOf(window.location.hostname) != -1) {
+            document.getElementById('disqus_thread').innerHTML = 'Disqus comments not available by default when the website is previewed locally.';
+            return;
+        }
+        var d = document, s = d.createElement('script'); s.async = true;
+        s.src = '//' + "gaganpreet-blog" + '.disqus.com/embed.js';
+        s.setAttribute('data-timestamp', +new Date());
+        (d.head || d.body).appendChild(s);
+    })();
+</script>
+<noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript">comments powered by Disqus.</a></noscript>
+<a href="https://disqus.com" class="dsq-brlink">comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2020 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
+

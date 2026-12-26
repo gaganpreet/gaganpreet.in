@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>Posts - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article-list">
+  <h1 class="list-title">Posts</h1>
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2013/03/03/streaming-to-twitch-tv-from-linux/">Streaming to twitch.tv from Linux</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2013-03-02">March 02, 2013</time></span>
+
+  </div>
+  <section class="summary">
+    I was looking to stream to twitch.tv from Linux, but none of the existing solutions were embedding the webcam over the captured desktop. Since twitch.tv works with rtmp, and existing scripts were using ffmpeg, it was easy to modify the script to add the camera as an overlay. Here’s the source for anyone interested:
+#!/bin/bash  API_KEY=&#34;live_...&#34; FPS=&#34;30&#34; INRES=&#34;1920x1200&#34; OUTRES=&#34;640x400&#34; ffmpeg -f x11grab -s &#34;$INRES&#34; -r &#34;$FPS&#34; -i :0.0 \ -f alsa -ac 2 -i default -vcodec libx264 -s &#34;$OUTRES&#34; \ -acodec libmp3lame -ab 128k -ar 44100 -threads 0 \ -vf &#34;movie=/dev/video0:f=video4linux2, scale=120:-1, setpts=PTS-STARTPTS [movie];[in] setpts=PTS-STARTPTS, [movie] overlay=main_w-overlay_w:main_h-overlay_h [out]&#34; \ -f flv &#34;rtmp://live.  <a href="/blog/2013/03/03/streaming-to-twitch-tv-from-linux/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2012/01/31/zsh-is-really-awesome/">zsh is really awesome</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2012-01-31">January 31, 2012</time></span>
+
+  </div>
+  <section class="summary">
+    A few months ago, I decided to try out zsh as my default shell. It’s very similar to bash, but is much more powerful. My favourite features so far:
+ Shared command line history among all sessions. I usually have at least 4-5 shells open, and the command history being shared among them is awesome. Means I don’t have to hunt in which shell I typed that huge pipe command, it’s just available across all the shells!  <a href="/blog/2012/01/31/zsh-is-really-awesome/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2010/11/05/permission-denied/">Permission Denied</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-11-05">November 05, 2010</time></span>
+
+  </div>
+  <section class="summary">
+    Update: The problem is solved now, it was because the parent directory had the +i flag set.
+I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.
+geekbox:/media/7/ # rm file.iso
+rm: cannot remove `file.iso’: Permission denied
+No problem, huh? Did everything I could think of:
+geekbox:/media/7/ # rm -f file.iso
+Permissions? **geekbox:/media/7/ # **chmod 777 file.iso
+**geekbox:/media/7/ # **chown root:root file.  <a href="/blog/2010/11/05/permission-denied/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2010/09/10/tv-shows/">TV Shows</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-09-09">September 09, 2010</time></span>
+
+  </div>
+  <section class="summary">
+    Inspired by Rohan, I too decided to make a list of the TV shows I have seen/currently seeing. And (hopefully) by the end of next three years, I will have caught up on him. 😉 (The numbers in the bracket are the number of seasons seen).
+Comedy:
+ Friends (10/10) – It’s a good comedy, but the way people watch it over and over again makes me cringe. That 70’s Show (8/8) – I loved it, though it gets a bit boring halfway through.  <a href="/blog/2010/09/10/tv-shows/">Read More...</a>
+  </section>
+</article>
+
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2010/04/26/the-it-crowd/">The IT crowd</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-04-26">April 26, 2010</time></span>
+
+  </div>
+  <section class="summary">
+    …. is an awesome sitcom. 18 episodes of pure humor. If you have not seen it yet, go get it and watch it.
+And now, a true incident that happened today (inspired by The IT Crowd, of course).
+I happened to go to the server room today.
+JP: We are, izzin, having some issues, izzin, with the faculty mail server. It’s, izzin, giving input/output errors, izzin with the disk, izzin.  <a href="/blog/2010/04/26/the-it-crowd/">Read More...</a>
+  </section>
+</article>
+
+  
+</main>
+
+  <nav class="paginator">
+    
+    <a class="nav-left" href="/blog/post/">&lt; Prev</a>
+    
+
+    <span>2 / 10</span>
+
+    
+    <a class="nav-right" href="/blog/post/page/3/">Next &gt;</a>
+    
+  </nav>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+
