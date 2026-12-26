@@ -32,7 +32,7 @@ links = [
     { hacker-news = "https://news.ycombinator.com/user?id=gsa" },
     { polarsteps = "https://www.polarsteps.com/gaganpreet" },
     { goodreads = "https://goodreads.com/gaganpreetarora" },
-    { email =  "hey@gaganpreet.in" },
+    { email =  "mailto:hey@gaganpreet.in" },
 ]
 
 [params]
