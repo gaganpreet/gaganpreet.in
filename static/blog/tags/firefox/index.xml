@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>firefox on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/firefox/</link>
+    <description>Recent content in firefox on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 11 Aug 2009 22:18:30 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/firefox/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Robot form submission – Part 2</title>
+      <link>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</link>
+      <pubDate>Tue, 11 Aug 2009 22:18:30 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/08/12/robot-form-submission-part-2/</guid>
+      <description>Ankit wrote a nice post about using Java to fill up a form, which is a FCFS allocation (can’t they just *provide* a quantity of good courses?). However, filling up the form can be simply done by a Firefox extension, Autofill forms; but what I would really like to do is be sleeping while the course registration goes on. 😀
+Ingredients: Firefox, bash, curl, a bit of common-sense
+  First of all, install two Firefox extensions – Web Developer and Firebug.</description>
+    </item>
+    
+  </channel>
+</rss>

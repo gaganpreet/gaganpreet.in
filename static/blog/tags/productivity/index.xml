@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>productivity on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/productivity/</link>
+    <description>Recent content in productivity on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2020 21:01:38 +0100</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/productivity/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>IPython embed and autoreload</title>
+      <link>https://gaganpreet.in/blog/post/2020-12-07-ipython-embed-autoreload/</link>
+      <pubDate>Mon, 07 Dec 2020 21:01:38 +0100</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/post/2020-12-07-ipython-embed-autoreload/</guid>
+      <description>&lt;p&gt;IPython makes for very productive and effortless sessions working interactively with Python. From the numerous extensions for IPython, &lt;a href=&#34;https://ipython.readthedocs.io/en/stable/config/extensions/autoreload.html#autoreload&#34;&gt;autoreload&lt;/a&gt; is one I use often. It&amp;rsquo;s very useful for working with existing code and being able to edit code from my code editor and have changes reflected automatically within the IPython terminal.&lt;/p&gt;</description>
+    </item>
+    
+  </channel>
+</rss>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="">
+<meta name="generator" content="Hugo 0.83.1" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/blog/css/style.css" type="text/css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Code+Pro:400,700" type="text/css">
+<link rel="alternate" href="/blog/index.xml" type="application/rss+xml" title="Gaganpreet&#39;s blog">
+<title>chmod - Gaganpreet&#39;s blog</title>
+</head>
+<body>
+
+<header>
+  <div class="container clearfix">
+    <a class="path" href="https://gaganpreet.in/blog/">[Gaganpreet&#39;s blog]</a>
+    <span class="caret"># _</span>
+    <div class="right">
+      
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+
+<main role="main" class="article-list">
+  <h1 class="list-title">chmod</h1>
+  
+    <article class="list-item" itemscope itemtype="http://schema.org/Blog">
+  <h2 class="headline" itemprop="headline"><a href="/blog/2010/11/05/permission-denied/">Permission Denied</a></h2>
+  <div class="meta">
+
+    <span class="key">published on</span>
+    <span class="val"><time itemprop="datePublished" datetime="2010-11-05">November 05, 2010</time></span>
+
+  </div>
+  <section class="summary">
+    Update: The problem is solved now, it was because the parent directory had the +i flag set.
+I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.
+geekbox:/media/7/ # rm file.iso
+rm: cannot remove `file.iso’: Permission denied
+No problem, huh? Did everything I could think of:
+geekbox:/media/7/ # rm -f file.iso
+Permissions? **geekbox:/media/7/ # **chmod 777 file.iso
+**geekbox:/media/7/ # **chown root:root file.  <a href="/blog/2010/11/05/permission-denied/">Read More...</a>
+  </section>
+</article>
+
+  
+</main>
+
+
+</div>
+
+<footer>
+  <div class="container">
+    <span class="copyright">&copy; 2014 Gaganpreet&#39;s blog - <a rel="license" href="http://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span>
+  </div>
+</footer>
+
+<script async defer src="https://nocookieanalytics.com/latest.js"></script>
+</body>
+</html>
+

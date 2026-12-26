@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Linux on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/linux/</link>
+    <description>Recent content in Linux on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 05 Nov 2010 09:58:12 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/linux/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Permission Denied</title>
+      <link>https://gaganpreet.in/blog/2010/11/05/permission-denied/</link>
+      <pubDate>Fri, 05 Nov 2010 09:58:12 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/11/05/permission-denied/</guid>
+      <description>Update: The problem is solved now, it was because the parent directory had the +i flag set.
+I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.
+geekbox:/media/7/ # rm file.iso
+rm: cannot remove `file.iso’: Permission denied
+No problem, huh? Did everything I could think of:
+geekbox:/media/7/ # rm -f file.iso
+Permissions? **geekbox:/media/7/ # **chmod 777 file.iso
+**geekbox:/media/7/ # **chown root:root file.</description>
+    </item>
+    
+    <item>
+      <title>How To: Using CoreAVC on Linux for fast HD video playback</title>
+      <link>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</link>
+      <pubDate>Tue, 30 Mar 2010 16:05:26 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</guid>
+      <description>CoreAVC is a fast proprietary codec for decoding H.264/AVC video. It enables low-end systems to play videos without any lag, present in other decoders.
+Step 1: Preparing for installation
+ First of all, remove any existing MPlayer installations. On OpenSuSE this can be done by:   zypper rm MPlayer
+  Next, install the dependencies for MPlayer by  &amp;gt; zypper si -d MPlayer  Install wine  &amp;gt; zypper in wine  Step 2: Install dshowserver</description>
+    </item>
+    
+    <item>
+      <title>Wireless drivers</title>
+      <link>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</link>
+      <pubDate>Fri, 30 Jan 2009 20:24:33 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</guid>
+      <description>Q: Why do some people get mad while installing wireless drivers?
+Ans: Because they use Atheros chipsets and have to install madwifi.
+Courtesy: The one who pwns Santa.</description>
+    </item>
+    
+  </channel>
+</rss>

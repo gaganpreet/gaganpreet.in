@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>stream on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/stream/</link>
+    <description>Recent content in stream on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sat, 02 Mar 2013 18:47:02 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/stream/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Streaming to twitch.tv from Linux</title>
+      <link>https://gaganpreet.in/blog/2013/03/03/streaming-to-twitch-tv-from-linux/</link>
+      <pubDate>Sat, 02 Mar 2013 18:47:02 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/03/03/streaming-to-twitch-tv-from-linux/</guid>
+      <description>I was looking to stream to twitch.tv from Linux, but none of the existing solutions were embedding the webcam over the captured desktop. Since twitch.tv works with rtmp, and existing scripts were using ffmpeg, it was easy to modify the script to add the camera as an overlay. Here’s the source for anyone interested:
+#!/bin/bash  API_KEY=&amp;#34;live_...&amp;#34; FPS=&amp;#34;30&amp;#34; INRES=&amp;#34;1920x1200&amp;#34; OUTRES=&amp;#34;640x400&amp;#34; ffmpeg -f x11grab -s &amp;#34;$INRES&amp;#34; -r &amp;#34;$FPS&amp;#34; -i :0.0 \ -f alsa -ac 2 -i default -vcodec libx264 -s &amp;#34;$OUTRES&amp;#34; \ -acodec libmp3lame -ab 128k -ar 44100 -threads 0 \ -vf &amp;#34;movie=/dev/video0:f=video4linux2, scale=120:-1, setpts=PTS-STARTPTS [movie];[in] setpts=PTS-STARTPTS, [movie] overlay=main_w-overlay_w:main_h-overlay_h [out]&amp;#34; \ -f flv &amp;#34;rtmp://live.</description>
+    </item>
+    
+  </channel>
+</rss>

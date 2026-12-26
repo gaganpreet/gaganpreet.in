@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>microsoft on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/microsoft/</link>
+    <description>Recent content in microsoft on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 20 Nov 2009 08:51:38 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/microsoft/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Kulbir needs an intervention</title>
+      <link>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</link>
+      <pubDate>Fri, 20 Nov 2009 08:51:38 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/11/20/kulbir-needs-an-intervention/</guid>
+      <description>Do you know that his videocache plugin caches only one version of the youtube video? That means if someone has seen a low quality version and they want to see the higher quality version – they can’t.
+We (I, Rishabh and Sanrag) went to his lab to force him to fix that.
+Now the list of WTF’s
+  He sits in CIE (Center for Internet Explorer).
+  His working notebook:</description>
+    </item>
+    
+  </channel>
+</rss>

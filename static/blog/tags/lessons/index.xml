@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>lessons on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/lessons/</link>
+    <description>Recent content in lessons on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 09 Jul 2019 00:00:00 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/lessons/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Guest post: 10 things learned building our first Shopify App</title>
+      <link>https://gaganpreet.in/blog/2019/07/09/lessons-build-shopify-app/</link>
+      <pubDate>Tue, 09 Jul 2019 00:00:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2019/07/09/lessons-build-shopify-app/</guid>
+      <description>&lt;p&gt;I wrote a blog post which was originally published on the &lt;a href=&#34;https://www.shopify.com/partners/blog/build-shopify-app&#34;&gt;Shopify blog&lt;/a&gt;.&lt;/p&gt;</description>
+    </item>
+    
+  </channel>
+</rss>

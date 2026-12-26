@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>HowTo on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/howto/</link>
+    <description>Recent content in HowTo on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 30 Mar 2010 16:05:26 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/howto/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How To: Using CoreAVC on Linux for fast HD video playback</title>
+      <link>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</link>
+      <pubDate>Tue, 30 Mar 2010 16:05:26 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/03/31/how-to-using-coreavc-on-linux-for-fast-hd-video-playback/</guid>
+      <description>CoreAVC is a fast proprietary codec for decoding H.264/AVC video. It enables low-end systems to play videos without any lag, present in other decoders.
+Step 1: Preparing for installation
+ First of all, remove any existing MPlayer installations. On OpenSuSE this can be done by:   zypper rm MPlayer
+  Next, install the dependencies for MPlayer by  &amp;gt; zypper si -d MPlayer  Install wine  &amp;gt; zypper in wine  Step 2: Install dshowserver</description>
+    </item>
+    
+  </channel>
+</rss>

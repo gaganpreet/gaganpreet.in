@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>humor on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/humor/</link>
+    <description>Recent content in humor on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 30 Jan 2009 20:24:33 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/humor/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Wireless drivers</title>
+      <link>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</link>
+      <pubDate>Fri, 30 Jan 2009 20:24:33 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2009/01/31/wireless-drivers/</guid>
+      <description>Q: Why do some people get mad while installing wireless drivers?
+Ans: Because they use Atheros chipsets and have to install madwifi.
+Courtesy: The one who pwns Santa.</description>
+    </item>
+    
+  </channel>
+</rss>

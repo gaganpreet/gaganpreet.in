@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ddos on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/ddos/</link>
+    <description>Recent content in ddos on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 05 Feb 2014 13:06:01 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/ddos/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Stripe CTF 3 write up</title>
+      <link>https://gaganpreet.in/blog/2014/02/05/stripe-ctf-3-write-up/</link>
+      <pubDate>Wed, 05 Feb 2014 13:06:01 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2014/02/05/stripe-ctf-3-write-up/</guid>
+      <description>Stripe CTF 3 finished a few days ago. The latest CTF focussed on distributed systems, instead of security. I have read about distributed systems but getting to develop one was a good learning experience. Unfortunately, it took me a while to solve the last level, and after the capturing the flag I didn’t have time to go back and optimize my code for the other levels. I will walk through my solutions here.</description>
+    </item>
+    
+  </channel>
+</rss>

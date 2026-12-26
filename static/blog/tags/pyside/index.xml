@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>pyside on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/pyside/</link>
+    <description>Recent content in pyside on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 04 Jul 2013 12:26:56 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/pyside/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>QTreeView and custom filter models</title>
+      <link>https://gaganpreet.in/blog/2013/07/04/qtreeview-and-custom-filter-models/</link>
+      <pubDate>Thu, 04 Jul 2013 12:26:56 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2013/07/04/qtreeview-and-custom-filter-models/</guid>
+      <description>I’ve been learning PySide which is an amazingly easy library to get into GUI development. For an application I was developing, I needed a search filter for some hierarchical data represented by QTreeView. QSortFilterProxyModel is the default choice to add a filter to a QTreeView, but it, by default, applies the filter to all nodes from any root to leaf. If any node has to show up in the search result, all the nodes from a root to that node have to match the search filter, which is mostly useless for hierarchical data.</description>
+    </item>
+    
+  </channel>
+</rss>

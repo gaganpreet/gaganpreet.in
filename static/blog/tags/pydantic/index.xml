@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>pydantic on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/pydantic/</link>
+    <description>Recent content in pydantic on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 21 Oct 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/pydantic/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Adapting types to fix SQLAlchemy&#39;s &#34;can&#39;t adapt type&#34; error</title>
+      <link>https://gaganpreet.in/blog/2020/10/21/sqlalchemy-cant-adapt-type/</link>
+      <pubDate>Wed, 21 Oct 2020 00:00:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2020/10/21/sqlalchemy-cant-adapt-type/</guid>
+      <description>I have recently been using Pydantic a lot, which is pretty cool since it lets me specify concrete types on my previously untyped data.
+Until I ran into an error when I was inserting data stored in a Pydantic model to my postgres database using SQLAlchemy.
+Problem I have a Pydantic model like this to define my incoming data from a request:
+# Pydantic class class EventSchema(BaseModel): ip_address: IPvAnyAddress Another part in my code defined an SQLAlchemy model to persist this incoming information (along with other data not shown here):</description>
+    </item>
+    
+  </channel>
+</rss>

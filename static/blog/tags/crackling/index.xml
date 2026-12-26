@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>crackling on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/crackling/</link>
+    <description>Recent content in crackling on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 26 Aug 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/crackling/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Fixing crackling audio on USB powered speakers and Raspberry Pi</title>
+      <link>https://gaganpreet.in/blog/2020/08/26/audio-crackling-raspberry-pi-usb-speakers/</link>
+      <pubDate>Wed, 26 Aug 2020 00:00:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2020/08/26/audio-crackling-raspberry-pi-usb-speakers/</guid>
+      <description>Powering USB speakers from Raspberry Pi I recently set up Mycroft (an open source personal assistant) on my Raspberry Pi. I bought a set of cheap speakers which run on USB power and plugged them into the 3.5mm output and the power cable to a USB port on the Pi itself. Right away I heard constant crackling noises coming out of the speakers. I figured I had a set of defective speakers but I could not reproduce this when I tried the same setup with my laptop.</description>
+    </item>
+    
+  </channel>
+</rss>

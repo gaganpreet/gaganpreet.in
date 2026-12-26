@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>udemy-dl on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/udemy-dl/</link>
+    <description>Recent content in udemy-dl on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 25 Oct 2020 00:00:00 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/udemy-dl/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The story of udemy-dl</title>
+      <link>https://gaganpreet.in/blog/2020/10/25/udemy-dl-story/</link>
+      <pubDate>Sun, 25 Oct 2020 00:00:00 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2020/10/25/udemy-dl-story/</guid>
+      <description>The recent takedown of the youtube-dl project resurfaced memories of a similar project, udemy-dl, that I worked on years ago. I also had to abandon the project due to a DMCA notice. In light of what happened to youtube-dl this felt like the right time to write about it.
+Beginnings Back in 2013 when I was starting off as a software consultant, I landed a project to build a desktop GUI application.</description>
+    </item>
+    
+  </channel>
+</rss>

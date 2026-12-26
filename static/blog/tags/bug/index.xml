@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>bug on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/bug/</link>
+    <description>Recent content in bug on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 21 Aug 2014 14:59:57 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/bug/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>The elusive bug</title>
+      <link>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</link>
+      <pubDate>Thu, 21 Aug 2014 14:59:57 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2014/08/21/the-elusive-bug/</guid>
+      <description>(Note: This is something that happened earlier this year. A recent discussion reminded me that I should write about it and here it is)
+Symptoms The bug description wasn’t very helpful. The users couldn’t scroll on their Macs on this one website. Only on a few Macs, not all of them (for one, no one could reproduce this locally). Other operating systems (including iOS) worked fine for them. Other websites scrolled just fine.</description>
+    </item>
+    
+  </channel>
+</rss>

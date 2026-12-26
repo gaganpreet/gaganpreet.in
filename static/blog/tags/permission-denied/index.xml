@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>permission denied on Gaganpreet&#39;s blog</title>
+    <link>https://gaganpreet.in/blog/tags/permission-denied/</link>
+    <description>Recent content in permission denied on Gaganpreet&#39;s blog</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>en-us</language>
+    <lastBuildDate>Fri, 05 Nov 2010 09:58:12 +0000</lastBuildDate><atom:link href="https://gaganpreet.in/blog/tags/permission-denied/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Permission Denied</title>
+      <link>https://gaganpreet.in/blog/2010/11/05/permission-denied/</link>
+      <pubDate>Fri, 05 Nov 2010 09:58:12 +0000</pubDate>
+      
+      <guid>https://gaganpreet.in/blog/2010/11/05/permission-denied/</guid>
+      <description>Update: The problem is solved now, it was because the parent directory had the +i flag set.
+I ran into a weird problem today. I was cleaning up disk space and ran into a file that refused to delete.
+geekbox:/media/7/ # rm file.iso
+rm: cannot remove `file.iso’: Permission denied
+No problem, huh? Did everything I could think of:
+geekbox:/media/7/ # rm -f file.iso
+Permissions? **geekbox:/media/7/ # **chmod 777 file.iso
+**geekbox:/media/7/ # **chown root:root file.</description>
+    </item>
+    
+  </channel>
+</rss>
